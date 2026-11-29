@@ -2660,12 +2660,16 @@ function HexMap:Terraform4YieldsToHighYields(hex, canChangeResource, canAddLux)
             _Debug("Terraform4YieldsToHighYields Added a lux from standard ", hex.ResourceType)
             return true;
         end
-        if canChangeResource and (hex.ResourceType ~= g_RESOURCE_NONE and not g_RESOURCES_LUX_LIST[hex.ResourceType] and not g_RESOURCES_STRATEGICS[hex.ResourceType]) then
-            -- Stone, Sheep
-            if hex.ResourceType ~= g_RESOURCE_BANANAS and hex.ResourceType ~= g_RESOURCE_DEER then
-                _Debug("Terraform4YieldsToHighYields Resource cleared", hex.ResourceType);
-                self:TerraformSetResource(hex, g_RESOURCE_NONE, true);
-                self:TerraformTo22YieldsNoResource(hex)
+        -- Only stone and sheep are cleared : food resources (rice on marsh 4/0, wheat, cattle) are kept
+        if canChangeResource and (hex.ResourceType == g_RESOURCE_STONE or hex.ResourceType == g_RESOURCE_SHEEP) then
+            local oldResource = hex.ResourceType;
+            _Debug("Terraform4YieldsToHighYields Resource cleared", hex.ResourceType);
+            self:TerraformSetResource(hex, g_RESOURCE_NONE, true);
+            -- Tundra is handled below (deer + hills + forest)
+            if not IsTundraLand(hex.TerrainType) and self:TerraformTo22YieldsNoResource(hex) == false then
+                _Debug("Terraform4YieldsToHighYields - No 2/2 base possible, resource put back on ", hex:PrintXY());
+                self:TerraformSetResource(hex, oldResource, true);
+                return false;
             end
         end
         if IsTundraLand(hex.TerrainType) then
@@ -2900,37 +2904,30 @@ function HexMap:TerraformRemove1Prod(hex, canAddFood)
 end
 
 
+-- 2/2 without resource : the tile is emptied (feature and resource), then grass hills forest, or plains hills jungle in the jungle band
 function HexMap:TerraformTo22YieldsNoResource(hex)
-    if hex.TerrainType == g_TERRAIN_TYPE_GRASS then
-        self:TerraformSetTerrain(hex, g_TERRAIN_TYPE_GRASS_HILLS);
-        self:TerraformSetFeature(hex, g_FEATURE_FOREST, false);
-        _Debug("TerraformTo4Yields "..hex:PrintXY().." to 2/2 Grass Hill Forest");
-    elseif hex.TerrainType == g_TERRAIN_TYPE_GRASS_HILLS then
-        self:TerraformSetFeature(hex, g_FEATURE_FOREST, false);
-        _Debug("TerraformTo4Yields "..hex:PrintXY().." to 2/2 Grass Hill Forest");
-    elseif hex.TerrainType == g_TERRAIN_TYPE_PLAINS then
-        if self:CanHaveJungle(hex) then
-            self:TerraformSetTerrain(hex, g_TERRAIN_TYPE_PLAINS_HILLS);
-            self:TerraformSetFeature(hex, g_FEATURE_JUNGLE, false);
-            _Debug("TerraformTo4Yields "..hex:PrintXY().." to 2/2 Plain Hill Jungle");
-        else
-            self:TerraformSetTerrain(hex, g_TERRAIN_TYPE_GRASS_HILLS);
-            self:TerraformSetFeature(hex, g_FEATURE_FOREST, false);
-            _Debug("TerraformTo4Yields "..hex:PrintXY().." to 2/2 Grass Hill Forest");
-        end
-    elseif hex.TerrainType == g_TERRAIN_TYPE_PLAINS_HILLS then
-        if self:CanHaveJungle(hex) then
-            self:TerraformSetFeature(hex, g_FEATURE_JUNGLE, false);
-            _Debug("TerraformTo4Yields "..hex:PrintXY().." to 2/2 Plain Hill Jungle");
-        else
-            self:TerraformSetTerrain(hex, g_TERRAIN_TYPE_GRASS_HILLS);
-            self:TerraformSetFeature(hex, g_FEATURE_FOREST, false);
-            _Debug("TerraformTo4Yields "..hex:PrintXY().." to 2/2 Grass Hill Forest");
-        end
+    if hex.FeatureType == g_FEATURE_GEOTHERMAL_FISSURE then
+        return false;
     end
-    hex:UpdateYields();
-    _Debug("Terraformed to 2/2 "..hex:PrintXY())
-    return true;
+    local isGrass = hex.TerrainType == g_TERRAIN_TYPE_GRASS or hex.TerrainType == g_TERRAIN_TYPE_GRASS_HILLS;
+    local isPlains = hex.TerrainType == g_TERRAIN_TYPE_PLAINS or hex.TerrainType == g_TERRAIN_TYPE_PLAINS_HILLS;
+    if not isGrass and not isPlains then
+        _Debug("TerraformTo22YieldsNoResource - only grass or plains (no mountains) ", hex:PrintXY());
+        return false;
+    end
+    -- Empty tile : no marsh (or other feature) can be left under the hills. Floodplains can't be removed => stop
+    if hex.FeatureType ~= g_FEATURE_NONE and self:TerraformSetFeature(hex, g_FEATURE_NONE, true) == false then
+        return false;
+    end
+    self:TerraformSetResource(hex, g_RESOURCE_NONE, true);
+    if isPlains and self:CanHaveJungle(hex) then
+        self:TerraformSetTerrain(hex, g_TERRAIN_TYPE_PLAINS_HILLS);
+        _Debug("TerraformTo22YieldsNoResource "..hex:PrintXY().." to 2/2 Plain Hill Jungle");
+        return self:TerraformSetFeature(hex, g_FEATURE_JUNGLE, false);
+    end
+    self:TerraformSetTerrain(hex, g_TERRAIN_TYPE_GRASS_HILLS);
+    _Debug("TerraformTo22YieldsNoResource "..hex:PrintXY().." to 2/2 Grass Hill Forest");
+    return self:TerraformSetFeature(hex, g_FEATURE_FOREST, false);
 end
 
 function HexMap:TerraformToStandardHighFoodYields(hex, cleanTile)
