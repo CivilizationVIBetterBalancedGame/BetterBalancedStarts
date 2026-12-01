@@ -1,24 +1,763 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
 	<LocalizedText>
-		<!-- === MAPS === -->
-		<Replace Tag="LOC_MAP_RICH_HIGHLANDS_NAME" Language="pl_PL">
-			<Text>Bogate wyżyny</Text>
+		<!-- === MAP SIZES === -->
+		<Replace Tag="LOC_MAPSIZE_HUGE_NAME" Language="pl_PL">
+			<Text>Ogromna</Text>
 		</Replace>
-		<Replace Tag="LOC_MAP_RICH_HIGHLANDS_DESCRIPTION" Language="pl_PL">
-			<Text>Wyżyny z większą ilością surowców</Text>
+		<Replace Tag="LOC_MAPSIZE_HUGE_DESCRIPTION" Language="pl_PL">
+			<Text>Ogromna mapa dla 12 graczy</Text>
+		</Replace>
+		<Replace Tag="LOC_MAPSIZE_ENORMOUS_NAME" Language="pl_PL">
+			<Text>Olbrzymia</Text>
+		</Replace>
+		<Replace Tag="LOC_MAPSIZE_ENORMOUS_DESCRIPTION" Language="pl_PL">
+			<Text>Olbrzymia mapa dla 16 graczy</Text>
 		</Replace>
 		<Replace Tag="LOC_MAP_RICH_RIVERLANDS_NAME" Language="pl_PL">
-			<Text>Bogate krainy rzeczne</Text>
-		</Replace>
-		<Replace Tag="LOC_MAP_RICH_RIVERLANDS_DESCRIPTION" Language="pl_PL">
-			<Text>Wyżyny pełne rzek, jezior i surowców. Każdy rozmiar mapy używa siatki o jeden stopień mniejszej, co daje gęstszy i bardziej sporny teren.</Text>
-		</Replace>
+            <Text>Bogate dorzecza</Text>
+        </Replace>
+        <Replace Tag="LOC_MAP_RICH_RIVERLANDS_DESCRIPTION" Language="pl_PL">
+            <Text>Wyżyny z licznymi rzekami, jeziorami i surowcami. Każdy rozmiar mapy używa siatki o jeden stopień mniejszej, co daje gęstszy i bardziej sporny teren.</Text>
+        </Replace>
+		<Replace Tag="LOC_MAP_RICH_HIGHLANDS_NAME" Language="pl_PL">
+            <Text>Bogate wyżyny</Text>
+        </Replace>
+        <Replace Tag="LOC_MAP_RICH_HIGHLANDS_DESCRIPTION" Language="pl_PL">
+            <Text>Wyżyny, z większą ilością surowców</Text>
+        </Replace>
 		<Replace Tag="LOC_MAP_PANGAEA_ULTIMA_NAME" Language="pl_PL">
-			<Text>Pangea Ultima</Text>
+            <Text>Pangea Ultima</Text>
+        </Replace>
+        <Replace Tag="LOC_MAP_PANGAEA_ULTIMA_DESCRIPTION" Language="pl_PL">
+            <Text>Większa pangea z większą ilością użytecznego lądu</Text>
+        </Replace>
+
+		<!-- === SETUP === -->
+		<!-- == Map features == -->
+		<Replace Tag="LOC_GAME_SPAWN_RECALCULATION" Language="pl_PL">
+			<Text>Przeliczenie miejsc startowych</Text>
 		</Replace>
-		<Replace Tag="LOC_MAP_PANGAEA_ULTIMA_DESCRIPTION" Language="pl_PL">
-			<Text>Większa mapa Pangei z większą ilością użytecznego lądu</Text>
+		<Replace Tag="LOC_GAME_SPAWN_RECALCULATION_DESC" Language="pl_PL">
+			<Text>Próba umieszczenia cywilizacji w lepszym miejscu startowym</Text>
+		</Replace>
+		<!-- = Ridges definition = -->
+		<Replace Tag="LOC_GAME_BBS_RIDGE_NAME" Language="pl_PL">
+			<Text>Ukształtowanie grzbietów</Text>
+		</Replace>
+		<Replace Tag="LOC_GAME_BBS_RIDGE_DESC" Language="pl_PL">
+			<Text>Określa, jak niedostępne są pasma górskie w grze</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_NORMAL_NAME" Language="pl_PL">
+			<Text>Standardowe</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_NORMAL_DESC" Language="pl_PL">
+			<Text>Oryginalne ustawienie gry</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_LESS_NAME" Language="pl_PL">
+			<Text>Wąskie przejścia</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_LESS_DESC" Language="pl_PL">
+			<Text>Dodaje niewielkie dodatkowe przewężenie w paśmie górskim</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_VLESS_NAME" Language="pl_PL">
+			<Text>Szerokie przejście</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_VLESS_DESC" Language="pl_PL">
+			<Text>Dodaje szersze przejścia w paśmie górskim, pozwalające jednostkom atakować kilkoma drogami</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_NONE_NAME" Language="pl_PL">
+			<Text>Płaskoziemca</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_NONE_DESC" Language="pl_PL">
+			<Text>Pasma górskie są mocno zerodowane, co tworzy znacznie bardziej płaską mapę z dużą liczbą wzgórz</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_MORE_NAME" Language="pl_PL">
+			<Text>Nieprzebyte</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_MORE_DESC" Language="pl_PL">
+			<Text>Poszerza grzbiety górskie i zmniejsza liczbę przejść</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_RF_NAME" Language="pl_PL">
+			<Text>Klasyczne</Text>
+		</Replace>
+		<Replace Tag="BBS_RIDGE_RF_DESC" Language="pl_PL">
+			<Text>Rozmieszczenie sprzed Gathering Storm, niezależne od kontynentów.</Text>
+		</Replace>
+		<!-- = Strategic resources = -->
+		<Replace Tag="LOC_GAME_BBS_SRESOURCES_NAME" Language="pl_PL">
+			<Text>Surowce strategiczne</Text>
+		</Replace>
+		<Replace Tag="LOC_GAME_BBS_SRESOURCES_DESC" Language="pl_PL">
+			<Text>Reguluje ilość surowców strategicznych w ustawieniach Zrównoważonego startu</Text>
+		</Replace>
+		<Replace Tag="BBS_SRESOURCES_NORMAL_NAME" Language="pl_PL">
+			<Text>Standardowe</Text>
+		</Replace>
+		<Replace Tag="BBS_SRESOURCES_NORMAL_DESC" Language="pl_PL">
+			<Text>Standardowe ustawienie generatora surowców Firaxis</Text>
+		</Replace>
+		<Replace Tag="BBS_SRESOURCES_MORE_NAME" Language="pl_PL">
+			<Text>Obfite</Text>
+		</Replace>
+		<Replace Tag="BBS_SRESOURCES_MORE_DESC" Language="pl_PL">
+			<Text>20% więcej surowców strategicznych</Text>
+		</Replace>
+		<Replace Tag="BBS_SRESOURCES_MUCHMORE_NAME" Language="pl_PL">
+			<Text>Epickie</Text>
+		</Replace>
+		<Replace Tag="BBS_SRESOURCES_MUCHMORE_DESC" Language="pl_PL">
+			<Text>50% więcej surowców strategicznych</Text>
+		</Replace>
+		<Replace Tag="BBS_SRESOURCES_GARANTEED_NAME" Language="pl_PL">
+			<Text>Gwarantowany start</Text>
+		</Replace>
+		<Replace Tag="BBS_SRESOURCES_GARANTEED_DESC" Language="pl_PL">
+			<Text>Niemal pewne, że wszystkie surowce strategiczne znajdą się w promieniu 5 pól od miejsca startu</Text>
+		</Replace>
+		<!-- = Natural Wonders Density = -->
+		<Replace Tag="LOC_GAME_BBS_NATURAL_NAME" Language="pl_PL">
+			<Text>Gęstość cudów natury</Text>
+		</Replace>
+		<Replace Tag="LOC_GAME_BBS_NATURAL_DESC" Language="pl_PL">
+			<Text>Określa maksymalną liczbę cudów natury, które mogą pojawić się na mapie.</Text>
+		</Replace>
+		<Replace Tag="BBS_NATURAL_NORMAL_NAME" Language="pl_PL">
+			<Text>Standardowe</Text>
+		</Replace>
+		<Replace Tag="BBS_NATURAL_NORMAL_DESC" Language="pl_PL">
+			<Text>Pojedynek: 2[NEWLINE]Malutka: 3[NEWLINE]Mała: 4[NEWLINE]Standardowa: 5[NEWLINE]Duża: 6[NEWLINE]Ogromna: 7[NEWLINE]Olbrzymia: 8</Text>
+		</Replace>
+		<Replace Tag="BBS_NATURAL_LESS_NAME" Language="pl_PL">
+			<Text>Rzadkie</Text>
+		</Replace>
+		<Replace Tag="BBS_NATURAL_LESS_DESC" Language="pl_PL">
+			<Text>Pojedynek: 1[NEWLINE]Malutka: 1[NEWLINE]Mała: 3[NEWLINE]Standardowa: 3[NEWLINE]Duża: 4[NEWLINE]Ogromna: 4[NEWLINE]Olbrzymia: 5</Text>
+		</Replace>
+		<Replace Tag="BBS_NATURAL_MORE_NAME" Language="pl_PL">
+			<Text>Obfite</Text>
+		</Replace>
+		<Replace Tag="BBS_NATURAL_MORE_DESC" Language="pl_PL">
+			<Text>Pojedynek: 3[NEWLINE]Malutka: 4[NEWLINE]Mała: 6[NEWLINE]Standardowa: 8[NEWLINE]Duża: 10[NEWLINE]Ogromna: 12[NEWLINE]Olbrzymia: 14</Text>
+		</Replace>
+	
+		<!-- == Min distance == -->
+		<Replace Tag="LOC_GAME_BBM_MIN_DISTANCE_NAME" Language="pl_PL">
+			<Text>Minimalna liczba pól między graczami</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_AUTO_NAME" Language="pl_PL">
+			<Text>Standardowe</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_AUTO_DESC" Language="pl_PL">
+			<Text>Standardowa odległość, zależna od typu mapy</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_SIX_NAME" Language="pl_PL">
+			<Text>6</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_SIX_DESC" Language="pl_PL">
+			<Text>6 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_SEVEN_NAME" Language="pl_PL">
+			<Text>7</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_SEVEN_DESC" Language="pl_PL">
+			<Text>7 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_EIGHT_NAME" Language="pl_PL">
+			<Text>8</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_EIGHT_DESC" Language="pl_PL">
+			<Text>8 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_NINE_NAME" Language="pl_PL">
+			<Text>9</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_NINE_DESC" Language="pl_PL">
+			<Text>9 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TEN_NAME" Language="pl_PL">
+			<Text>10</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TEN_DESC" Language="pl_PL">
+			<Text>10 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_ELEVEN_NAME" Language="pl_PL">
+			<Text>11</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_ELEVEN_DESC" Language="pl_PL">
+			<Text>11 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWELVE_NAME" Language="pl_PL">
+			<Text>12</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWELVE_DESC" Language="pl_PL">
+			<Text>12 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_THIRTEEN_NAME" Language="pl_PL">
+			<Text>13</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_THIRTEEN_DESC" Language="pl_PL">
+			<Text>13 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_FOURTEEN_NAME" Language="pl_PL">
+			<Text>14</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_FOURTEEN_DESC" Language="pl_PL">
+			<Text>14 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_FIFTEEN_NAME" Language="pl_PL">
+			<Text>15</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_FIFTEEN_DESC" Language="pl_PL">
+			<Text>15 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_SIXTEEN_NAME" Language="pl_PL">
+			<Text>16</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_SIXTEEN_DESC" Language="pl_PL">
+			<Text>16 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_SEVENTEEN_NAME" Language="pl_PL">
+			<Text>17</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_SEVENTEEN_DESC" Language="pl_PL">
+			<Text>17 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_EIGHTEEN_NAME" Language="pl_PL">
+			<Text>18</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_EIGHTEEN_DESC" Language="pl_PL">
+			<Text>18 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_NINETEEN_NAME" Language="pl_PL">
+			<Text>19</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_NINETEEN_DESC" Language="pl_PL">
+			<Text>19 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTY_NAME" Language="pl_PL">
+			<Text>20</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTY_DESC" Language="pl_PL">
+			<Text>20 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTYONE_NAME" Language="pl_PL">
+			<Text>21</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTYONE_DESC" Language="pl_PL">
+			<Text>21 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTYTWO_NAME" Language="pl_PL">
+			<Text>22</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTYTWO_DESC" Language="pl_PL">
+			<Text>22 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTYTHREE_NAME" Language="pl_PL">
+			<Text>23</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTYTHREE_DESC" Language="pl_PL">
+			<Text>23 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTYFOUR_NAME" Language="pl_PL">
+			<Text>24</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTYFOUR_DESC" Language="pl_PL">
+			<Text>24 pól</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTYFIVE_NAME" Language="pl_PL">
+			<Text>25</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_DISTANCE_TWENTYFIVE_DESC" Language="pl_PL">
+			<Text>25 pól</Text>
+		</Replace>
+
+		<Replace Tag="LOC_BBM_MAXFLOODPLAINS_SIZE" Language="pl_PL">
+			<Text>Maksymalny rozmiar równin zalewowych.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_MAXFLOODPLAINS_SIZE_4_DESCRIPTION" Language="pl_PL">
+			<Text>4 pola równin zalewowych na rzekę. Mogą się skupiać przy połączeniach rzek.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_MAXFLOODPLAINS_SIZE_5_DESCRIPTION" Language="pl_PL">
+			<Text>5 pól równin zalewowych na rzekę. Mogą się skupiać przy połączeniach rzek.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_MAXFLOODPLAINS_SIZE_6_DESCRIPTION" Language="pl_PL">
+			<Text>6 pól równin zalewowych na rzekę. Mogą się skupiać przy połączeniach rzek.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_MAXFLOODPLAINS_SIZE_7_DESCRIPTION" Language="pl_PL">
+			<Text>7 pól równin zalewowych na rzekę. Mogą się skupiać przy połączeniach rzek.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_MAXFLOODPLAINS_SIZE_8_DESCRIPTION" Language="pl_PL">
+			<Text>8 pól równin zalewowych na rzekę. Mogą się skupiać przy połączeniach rzek.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_MAXFLOODPLAINS_SIZE_9_DESCRIPTION" Language="pl_PL">
+			<Text>9 pól równin zalewowych na rzekę. Mogą się skupiać przy połączeniach rzek.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_MAXFLOODPLAINS_SIZE_10_DESCRIPTION" Language="pl_PL">
+			<Text>10 pól równin zalewowych na rzekę. Mogą się skupiać przy połączeniach rzek.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_MAXFLOODPLAINS_SIZE_11_DESCRIPTION" Language="pl_PL">
+			<Text>11 pól równin zalewowych na rzekę. Mogą się skupiać przy połączeniach rzek.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_MAXFLOODPLAINS_SIZE_12_DESCRIPTION" Language="pl_PL">
+			<Text>12 pól równin zalewowych na rzekę. Mogą się skupiać przy połączeniach rzek.</Text>
+		</Replace>
+		
+		<!-- == Players options == -->
+		<!-- = Attempts = -->
+		<Replace Tag="LOC_GAME_BBM_MIN_ATTEMPTS_NAME" Language="pl_PL">
+			<Text>Minimalna liczba prób BBM</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_ONE_NAME" Language="pl_PL">
+			<Text>1</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_ONE_DESC" Language="pl_PL">
+			<Text>1 próba</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_TWO_NAME" Language="pl_PL">
+			<Text>2</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_TWO_DESC" Language="pl_PL">
+			<Text>2 próby</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_THREE_NAME" Language="pl_PL">
+			<Text>3</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_THREE_DESC" Language="pl_PL">
+			<Text>3 próby</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_FOUR_NAME" Language="pl_PL">
+			<Text>4</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_FOUR_DESC" Language="pl_PL">
+			<Text>4 próby</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_FIVE_NAME" Language="pl_PL">
+			<Text>5</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_FIVE_DESC" Language="pl_PL">
+			<Text>5 prób</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_SIX_NAME" Language="pl_PL">
+			<Text>6</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_SIX_DESC" Language="pl_PL">
+			<Text>6 prób</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_SEVEN_NAME" Language="pl_PL">
+			<Text>7</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_SEVEN_DESC" Language="pl_PL">
+			<Text>7 prób</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_EIGHT_NAME" Language="pl_PL">
+			<Text>8</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_EIGHT_DESC" Language="pl_PL">
+			<Text>8 prób</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_NINE_NAME" Language="pl_PL">
+			<Text>9</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_NINE_DESC" Language="pl_PL">
+			<Text>9 prób</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_TEN_NAME" Language="pl_PL">
+			<Text>10</Text>
+		</Replace>
+		<Replace Tag="BBM_MIN_ATTEMPTS_TEN_DESC" Language="pl_PL">
+			<Text>10 prób</Text>
+		</Replace>
+		<!-- = Teamers start position = -->
+		<Replace Tag="LOC_BBM_Team_Spawn_NAME" Language="pl_PL">
+			<Text>Pozycja startowa drużyn</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_Team_Spawn_DESC" Language="pl_PL">
+			<Text>Określa, jak wielkie cywilizacje są rozmieszczane na mapie w grach drużynowych</Text>
+		</Replace>
+		<Replace Tag="BBM_Team_Spawn_NORMAL_NAME" Language="pl_PL">
+			<Text>Standardowe</Text>
+		</Replace>
+		<Replace Tag="BBM_Team_Spawn_NORMAL_DESC" Language="pl_PL">
+			<Text>Oryginalne ustawienia Firaxis: gracze są rozmieszczani losowo</Text>
+		</Replace>
+		<Replace Tag="BBM_Team_Spawn_EW_NAME" Language="pl_PL">
+			<Text>Wschód kontra zachód</Text>
+		</Replace>
+		<Replace Tag="BBM_Team_Spawn_EW_DESC" Language="pl_PL">
+			<Text>Gracze z tej samej drużyny znacznie częściej startują na wschodzie albo na zachodzie.</Text>
+		</Replace>
+		<Replace Tag="BBM_Team_Spawn_TEAMS_NAME" Language="pl_PL">
+			<Text>Bliscy sojusznicy</Text>
+		</Replace>
+		<Replace Tag="BBM_Team_Spawn_TEAMS_DESC" Language="pl_PL">
+			<Text>Drużyny liczące 2 lub więcej graczy (np. 2v2v2v2v2, 3v3, 4v4): każdy gracz startuje blisko swoich sojuszników.</Text>
+		</Replace>
+		<Replace Tag="BBM_Team_Spawn_NS_NAME" Language="pl_PL">
+			<Text>Północ kontra południe</Text>
+		</Replace>
+		<Replace Tag="BBM_Team_Spawn_NS_DESC" Language="pl_PL">
+			<Text>Gracze z tej samej drużyny znacznie częściej startują na północy albo na południu.</Text>
+		</Replace>
+		
+		
+
+		<!-- === NATURAL WONDERS === -->
+		<!-- = Barringer Crater = -->
+		<Replace Tag="LOC_FEATURE_BARRINGER_CRATER_NAME" Language="pl_PL">
+			<Text>Krater Barringera</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_BARRINGER_CRATER_DESCRIPTION" Language="pl_PL">
+			<Text>Cud natury zajmujący jedno pole. Zapewnia +3 do [ICON_SCIENCE] nauki, +2 do [ICON_FOOD] żywności i +3 do [ICON_GOLD] złota. +10% do [ICON_PRODUCTION] produkcji projektów wyścigu kosmicznego, jeśli posiadasz to pole.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_BARRINGER_CRATER_QUOTE" Language="pl_PL">
+			<Text>„W istocie możemy dziś dowieść, że krater ten powstał w wyniku zderzenia Ziemi z ciałem pozaziemskim, być może niewielką asteroidą, która najpewniej miała metaliczny charakter.”[NEWLINE]- Daniel Barringer</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_BARRINGER_CRATER_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Krater Barringera to ogromny krater meteorytowy w Arizonie, w Stanach Zjednoczonych. Ma 1200 metrów średnicy. Naukowcy uważają, że powstał około 50 000 lat temu, gdy w to miejsce uderzył duży meteoryt niklowo-żelazny, ważący w chwili uderzenia 160 000 ton i poruszający się z prędkością około 44 000 kilometrów na godzinę.</Text>
+		</Replace>
+		<!-- = Bioluminescent Bay = -->
+		<Replace Tag="LOC_FEATURE_BIOLUMINESCENT_BAY_NAME" Language="pl_PL">
+			<Text>Zatoka bioluminescencyjna</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_BIOLUMINESCENT_BAY_DESCRIPTION" Language="pl_PL">
+			<Text>Cud natury zajmujący jedno pole. Wygląda jak rafa i zapewnia +3 do [ICON_SCIENCE] nauki, +1 do [ICON_FOOD] żywności i +1 do [ICON_GOLD] złota. +1 do [ICON_GOLD] złota z łodzi rybackich, jeśli posiadasz to pole.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_BIOLUMINESCENT_BAY_QUOTE" Language="pl_PL">
+			<Text>„Światło ognia, piorunów, gwiazd albo żywych istot przyciąga uwagę każdego człowieka. W przypadku bioluminescencji światło ma dziwną poświatę, coś magicznego i tajemniczego.”[NEWLINE]- Cassius Stevani</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_BIOLUMINESCENT_BAY_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Zatoka bioluminescencyjna (znana też jako Puerto Mosquito albo Mosquito Bay) uchodzi za najlepszy przykład zatoki bioluminescencyjnej w Stanach Zjednoczonych i jest wpisana na listę narodowych pomników przyrody jako jeden z pięciu na Portoryko. Poświatę w zatoce wywołuje mikroorganizm, bruzdnica Pyrodinium bahamense, która świeci za każdym razem, gdy woda zostanie poruszona, zostawiając smugę neonowego błękitu.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_BIOLUMINESCENT_BAY_CHAPTER_HISTORY_PARA_2" Language="pl_PL">
+			<Text>Połączenie czynników tworzy warunki konieczne do bioluminescencji: wodę otaczają czerwone namorzyny, wokół zatoki nie ma współczesnej zabudowy, woda jest wystarczająco chłodna i głęboka, a wąski kanał łączący ją z oceanem zatrzymuje bruzdnice w zatoce. Ten niewielki kanał powstał sztucznie, w wyniku prób załóg hiszpańskich statków odcięcia zatoki od oceanu. Hiszpanie, napotkawszy bioluminescencję podczas pierwszych wypraw w te strony, uznali ją za dzieło diabła i próbowali zablokować dopływ wody oceanicznej, wrzucając w kanał ogromne głazy. Udało im się jedynie zachować i wzmocnić poświatę w odizolowanej zatoce.</Text>
+		</Replace>
+		<!-- = Cerro de Potosi = -->
+		<Replace Tag="LOC_FEATURE_CERRO_DE_POTOSI_NAME" Language="pl_PL">
+			<Text>Cerro de Potosi</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_CERRO_DE_POTOSI_DESCRIPTION" Language="pl_PL">
+			<Text>Nieprzechodni cud natury zajmujący jedno pole. Wygląda jak góra i zapewnia +1 do [ICON_PRODUCTION] produkcji oraz +3 do [ICON_GOLD] złota na sąsiadujących polach.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_CERRO_DE_POTOSI_QUOTE" Language="pl_PL">
+			<Text>„Jam bogate Potosi, skarb świata, król wszystkich gór i zazdrość królów.”[NEWLINE]- Pierwszy herb Potosi</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_CERRO_DE_POTOSI_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Położona w południowej Boliwii góra Potosi dostarczyła niemal całe srebro wydobywane przez Hiszpanów w czasach ich imperium. Po wydobyciu transportowano je lamami i mułami na wybrzeże, a stamtąd ładowano na statki skarbowe płynące do Europy. W ciągu 200 lat wydobyto blisko 41 000 ton czystego srebra, z czego 8200 trafiło bezpośrednio do korony hiszpańskiej. Po 1800 roku główne złoża srebra się wyczerpały, ale wydobycie w Potosi trwa do dziś — częściowo nadal srebra, lecz przede wszystkim cyny.</Text>
+		</Replace>
+		<!-- = Dallol = -->
+		<Replace Tag="LOC_FEATURE_DALLOL_NAME" Language="pl_PL">
+			<Text>Dallol</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_DALLOL_DESCRIPTION" Language="pl_PL">
+			<Text>Cud natury zajmujący jedno pole. Zapewnia +2 do [ICON_SCIENCE] nauki, +2 do [ICON_PRODUCTION] produkcji, +2 do [ICON_FOOD] żywności i +1 do [ICON_GOLD] złota.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_DALLOL_QUOTE" Language="pl_PL">
+			<Text>„Tam jest piekło, tam jest ciemność, tam jest siarkowa czeluść — paląca, parząca, cuchnąca, trawiąca!”[NEWLINE]- William Shakespeare, Król Lear</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_DALLOL_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Dallol to stożek żużlowy w Kotlinie Danakilskiej, na północny wschód od pasma Erta Ale w Etiopii. Powstał przez wtargnięcie bazaltowej magmy w mioceńskie złoża soli i późniejszą działalność hydrotermalną. Erupcje freatyczne w 1926 roku utworzyły wulkan Dallol, a liczne inne kratery erupcyjne znaczą pobliskie solniska. Te kratery to najniżej położone znane lądowe ujścia wulkaniczne na świecie, 45 metrów lub więcej poniżej poziomu morza.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_DALLOL_CHAPTER_HISTORY_PARA_2" Language="pl_PL">
+			<Text>Liczne gorące źródła wyrzucają tu solankę i kwaśną ciecz. Małe, rozproszone, krótkotrwałe gejzery tworzą stożki soli. W złożach Dallol znajdują się znaczne pokłady potażu leżące bezpośrednio na powierzchni. Słowo „Dallol” ukuli Afarowie i oznacza ono „rozpuszczenie” albo „rozpad”, opisując krajobraz zielonych, kwaśnych stawów (o pH poniżej 1) oraz pustynnych równin tlenku żelaza, siarki i soli.</Text>
+		</Replace>
+		<!-- = Grand Mesa = -->
+		<Replace Tag="LOC_FEATURE_GRAND_MESA_NAME" Language="pl_PL">
+			<Text>Grand Mesa</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_GRAND_MESA_DESCRIPTION" Language="pl_PL">
+			<Text>Nieprzechodni cud natury zajmujący jedno pole. Zapewnia +1 do [ICON_FOOD] żywności i +1 do [ICON_CULTURE] kultury na sąsiadujących polach.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_GRAND_MESA_QUOTE" Language="pl_PL">
+			<Text>„Ochrona przyrody oznacza mądre korzystanie z Ziemi i jej zasobów dla trwałego dobra ludzi.”[NEWLINE]- Gifford Pinchot</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_GRAND_MESA_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Grand Mesa to wielka formacja geologiczna w Kolorado, w Stanach Zjednoczonych. Wznosi się około 1500 metrów nad otaczający teren i zajmuje 1300 kilometrów kwadratowych, co czyni ją największą mesą na świecie. Jej wierzchołek pokrywa warstwa bazaltu wulkanicznego odpornego na erozję. Nie tyle wzniosła się w powietrze, ile pozostała na pierwotnej wysokości, gdy okoliczny teren wymyły rzeki Kolorado i Gunnison. Las Narodowy Grand Mesa (pierwotnie Battlement Mesa Forest Reserve) utworzył Benjamin Harrison 24 grudnia 1892 roku. Był to trzeci rezerwat leśny powstały w Stanach Zjednoczonych.</Text>
+		</Replace>
+		<!-- = Mount Kailash = -->
+		<Replace Tag="LOC_FEATURE_KAILASH_NAME" Language="pl_PL">
+			<Text>Góra Kailash</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_KAILASH_DESCRIPTION" Language="pl_PL">
+			<Text>Nieprzechodni cud natury zajmujący jedno pole. Wygląda jak góra i zapewnia +1 do [ICON_Faith] wiary oraz +1 do [ICON_CULTURE] kultury na sąsiadujących polach. +1 do [ICON_CULTURE] kultury z obcych miast wyznających twoją [ICON_RELIGION] religię, jeśli posiadasz to pole.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_KAILASH_QUOTE" Language="pl_PL">
+			<Text>„Pouczywszy w ten sposób bogów, Pan Brahma odszedł, a za nim praojcowie i przywódcy ludu, których zabrał ze swego miejsca do siedziby Pana Śiwy, Kailash, najlepszej z wszystkich gór, tak drogiej mistrzowi.”[NEWLINE]- Bhagawatapurana</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_KAILASH_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Święty szczyt góry Kailash w Himalajach Tybetu jest czczony przez wiele religii, zwłaszcza przez wyznawców hinduizmu. Uważa się go za siedzibę boga Śiwy, który przebywa na górze w stanie wiecznej błogości. Góra Kailash uchodzi za jedną z najtrudniejszych pielgrzymek religijnych, bo surowe warunki zniechęcają wielu pielgrzymów, a na szczyt nie da się dotrzeć żadnym współczesnym środkiem transportu.</Text>
+		</Replace>
+		<!-- = Lake Victoria = -->
+		<Replace Tag="LOC_FEATURE_LAKE_VICTORIA_NAME" Language="pl_PL">
+			<Text>Jezioro Wiktorii</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_LAKE_VICTORIA_DESCRIPTION" Language="pl_PL">
+			<Text>Cud natury zajmujący cztery pola. Wygląda jak jezioro i zapewnia +2 do [ICON_FOOD] żywności, +1 do [ICON_CULTURE] kultury, +1 do [ICON_PRODUCTION] produkcji i +1 do [ICON_GOLD] złota.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_LAKE_VICTORIA_QUOTE" Language="pl_PL">
+			<Text>„Zobaczyłem, że stary ojciec Nil bez żadnej wątpliwości wypływa z Wiktorii Nyanza i, jak przepowiedziałem, to jezioro jest wielkim źródłem świętej rzeki, która wykarmiła pierwszego głosiciela naszej wiary.”[NEWLINE]- John Hanning Speke</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_LAKE_VICTORIA_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Przy powierzchni ponad 26 000 mil kwadratowych (68 800 km²) Jezioro Wiktorii jest największym jeziorem Afryki, drugim co do wielkości jeziorem słodkowodnym na Ziemi i największym jeziorem tropikalnym świata. Wypływają z niego dwie wielkie rzeki: Nil Biały i Katonga. Pierwsze historyczne wzmianki o jeziorze pochodzą od arabskich kupców szukających złota, kości słoniowej i innych towarów u ludów wnętrza kontynentu. Europejskie poszukiwania źródeł Nilu doprowadziły do odkrycia jeziora przez Anglika Johna Speke’a w 1858 roku. Nazwał je imieniem ówczesnej brytyjskiej monarchini.</Text>
+		</Replace>
+		<!-- = Lençóis Maranhenses = -->
+		<Replace Tag="LOC_FEATURE_LENCOIS_MARANHENSES_NAME" Language="pl_PL">
+			<Text>Lençóis Maranhenses</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_LENCOIS_MARANHENSES_DESCRIPTION" Language="pl_PL">
+			<Text>Cud natury zajmujący dwa pola. Zapewnia +2 do [ICON_FOOD] żywności, +2 do [ICON_CULTURE] kultury i +2 [ICON_GOLD]. +1 do [ICON_CULTURE] kultury na pustynnych i równinnych równinach zalewowych, jeśli posiadasz co najmniej jedno z tych pól. Zapewnia słodką wodę.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_LENCOIS_MARANHENSES_QUOTE" Language="pl_PL">
+			<Text>„Widziałem łąki białego i złotego piasku, wciąż zmieniające kształt wedle twórczego nastroju i kaprysu wiatrów.”[NEWLINE]- Geert Mauricio Bas</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_LENCOIS_MARANHENSES_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Park Narodowy Lençóis Maranhenses w stanie Maranhão w północno-wschodniej Brazylii tworzy 380 000 akrów falujących wydm, które w porze deszczowej zalewa słodka woda. Park jest domem wielu gatunków, z których cztery są zagrożone, a dzięki wyjątkowym właściwościom fizycznym stał się popularnym celem ekoturystów.</Text>
+		</Replace>
+		<!-- = Krakatoa = -->
+		<Replace Tag="LOC_FEATURE_KRAKATOA_NAME" Language="pl_PL">
+			<Text>Krakatau</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_KRAKATOA_DESCRIPTION" Language="pl_PL">
+			<Text>Nieprzechodni cud natury zajmujący jedno pole. Wygląda jak wulkan i zapewnia +2 do [ICON_SCIENCE] nauki na sąsiadujących polach. Podczas erupcji daje dodatkowe przychody kosztem [ICON_Citizen] populacji i uszkodzeń infrastruktury. Zawsze aktywny.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_KRAKATOA_QUOTE" Language="pl_PL">
+			<Text>„Ze zdumieniem zobaczyłem, że wyspa Krakatau leży przed naszymi oczami całkowicie spalona i jałowa, a w czterech miejscach wyrzuca wielkie bryły ognia.”[NEWLINE]- Johann Wilhelm Vogel</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_KRAKATOA_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Krakatau to wyspa wulkaniczna w Indonezji, między Jawą a Sumatrą. Wulkan wybuchł gwałtownie w sierpniu 1883 roku z siłą równą 13 000 bomb atomowych zrzuconych na Hiroszimę. Wybuch uchodzi za najgłośniejszy dźwięk, jaki kiedykolwiek zarejestrowano. Zniszczył ponad połowę wyspy i było go słychać w częściach Australii, około 3200 kilometrów dalej. Erupcja i następujące po niej tsunami zabiły około 37 000 ludzi. Od osiemdziesięciu lat wulkan stale wyrzuca lawę, odbudowując stożek w tempie około 5 metrów rocznie.</Text>
+		</Replace>
+		<Replace Tag="LOC_RANDOM_EVENT_KRAKATOA_GENTLE_NAME" Language="pl_PL">
+			<Text>Łagodna erupcja</Text>
+		</Replace>
+		<Replace Tag="LOC_RANDOM_EVENT_KRAKATOA_GENTLE_DESCRIPTION" Language="pl_PL">
+			<Text>Z góry ognia, którą ludzie nazywają Krakatau, bucha dym. Czy to złowieszczy znak tego, co nadejdzie?</Text>
+		</Replace>
+		<Replace Tag="LOC_RANDOM_EVENT_KRAKATOA_CATASTROPHIC_NAME" Language="pl_PL">
+			<Text>Katastrofalna erupcja</Text>
+		</Replace>
+		<Replace Tag="LOC_RANDOM_EVENT_KRAKATOA_CATASTROPHIC_DESCRIPTION" Language="pl_PL">
+			<Text>Czyżbyśmy opuścili naszych bogów? Gdy spojrzeliśmy w błękitne niebo i prosiliśmy o deszcz, Krakatau odpowiedział ogniem.</Text>
+		</Replace>
+		<Replace Tag="LOC_RANDOM_EVENT_KRAKATOA_MEGACOLOSSAL_NAME" Language="pl_PL">
+			<Text>Megakolosalna erupcja</Text>
+		</Replace>
+		<Replace Tag="LOC_RANDOM_EVENT_KRAKATOA_MEGACOLOSSAL_DESCRIPTION" Language="pl_PL">
+			<Text>Przeklęta niech będzie ziemia, na którą Krakatau rzuca swój potężny cień. Zesłał na nas i ogień, i skałę. Z prochu powstaliśmy... i w proch się obróciliśmy.</Text>
+		</Replace>
+		<!-- = Mosi-oa-Tunya = -->
+		<Replace Tag="LOC_FEATURE_MOSI_OA_TUNYA_NAME" Language="pl_PL">
+			<Text>Mosi-oa-Tunya</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_MOSI_OA_TUNYA_DESCRIPTION" Language="pl_PL">
+			<Text>Nieprzechodni cud natury zajmujący jedno pole. Zapewnia +2 do [ICON_FOOD] żywności na sąsiadujących polach. Daje sąsiadującym polom +4 do atrakcyjności zamiast zwykłych +2. Zapewnia słodką wodę.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_MOSI_OA_TUNYA_QUOTE" Language="pl_PL">
+			<Text>„Podczołgałem się z lękiem do krawędzi, zajrzałem w wielką szczelinę i zobaczyłem, jak strumień szeroki na tysiąc jardów spada sto stóp w dół, a potem nagle zostaje ściśnięty do piętnastu albo dwudziestu jardów. To był najwspanialszy widok, jaki widziałem w Afryce.”[NEWLINE]- David Livingstone</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_MOSI_OA_TUNYA_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Mosi-oa-Tunya, znane też jako Wodospady Wiktorii, należą do najwspanialszych wodospadów świata. Zambezi, która w tym miejscu ma ponad 2 kilometry szerokości, z hukiem spada szeregiem bazaltowych wąwozów i podnosi tęczową mgłę widoczną z ponad 50 kilometrów. Nazwa, tłumaczona jako „Dym, który grzmi”, pochodzi z języka kololo albo lozi używanego w Zambii i w częściach Zimbabwe. Na świecie częściej mówi się jednak o Wodospadach Wiktorii za sprawą szkockiego misjonarza i odkrywcy Davida Livingstone’a, który zasłynął przede wszystkim nadaniem nazwy wodospadowi, który już ją miał.</Text>
+		</Replace>
+		<!-- = Motlatse Canyon = -->
+		<Replace Tag="LOC_FEATURE_MOTLATSE_CANYON_NAME" Language="pl_PL">
+			<Text>Kanion Motlatse</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_MOTLATSE_CANYON_DESCRIPTION" Language="pl_PL">
+			<Text>Nieprzechodni cud natury zajmujący cztery pola. Zapewnia +1 do [ICON_CULTURE] kultury i +1 do [ICON_FAITH] wiary na sąsiadujących polach.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_MOTLATSE_CANYON_QUOTE" Language="pl_PL">
+			<Text>„Uważam, że Republika Południowej Afryki jest najpiękniejszym miejscem na Ziemi. Przyznaję, że jestem stronniczy, ale sądzę, że nawet najbardziej skrupulatny krytyk zgodziłby się, iż otrzymaliśmy prawdziwie cudowną ziemię.”[NEWLINE]- Nelson Mandela</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_MOTLATSE_CANYON_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Kanion Motlatse to ważny obiekt przyrodniczy Republiki Południowej Afryki, położony w Mpumalanga i tworzący północną część skarpy Smoczych Gór. Leży w rezerwacie przyrody Kanionu Rzeki Blyde, ma 25 kilometrów długości i średnio około 750 metrów głębokości, a jego urwiska należą do najgłębszych spośród wszystkich kanionów planety.</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_MOTLATSE_CANYON_CHAPTER_HISTORY_PARA_2" Language="pl_PL">
+			<Text>Choć kaniony świata trudno porównywać, Kanion Rzeki Blyde jest jednym z największych na Ziemi i być może największym zielonym kanionem dzięki bujnej roślinności podzwrotnikowej. Utrzymuje wielką różnorodność flory i fauny, w tym liczne gatunki ryb i antylop, a także hipopotamy, krokodyle i wszystkie gatunki naczelnych spotykane w Republice Południowej Afryki, dlatego jest bardzo popularnym regionem turystycznym.</Text>
+		</Replace>
+		<!-- = Namib Sand Sea = -->
+		<Replace Tag="LOC_FEATURE_NAMIB_NAME" Language="pl_PL">
+			<Text>Piaszczyste Morze Namib</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_NAMIB_DESCRIPTION" Language="pl_PL">
+			<Text>Cud natury zajmujący trzy pola. Zapewnia +2 do [ICON_CULTURE] kultury, +2 do [ICON_PRODUCTION] produkcji i +2 do [ICON_GOLD] złota. Jednostki zwiadu, które wejdą na pola Piaszczystego Morza Namib, otrzymują zdolność „Nomadzi pustyni” (+1 do [ICON_Movement] ruchu).</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_NAMIB_QUOTE" Language="pl_PL">
+			<Text>„Lubę słyszeć dźwięk wydawany przez wydmy. Jestem jednym z tych, którzy dostrzegają rytm krajobrazu zapisany na wielu obrazach. Jestem jednym z tysięcy, którzy wiedzą, że wreszcie są w domu.”[NEWLINE]- Mvula Ya Nangolo</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_NAMIB_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Namib to pustynia wybrzeżna w południowej Afryce. Jej nazwa pochodzi z języka nama i oznacza „bezmiar”. Namib ciągnie się przez ponad 2000 kilometrów wzdłuż atlantyckich wybrzeży Angoli, Namibii i Republiki Południowej Afryki. Trwając w warunkach suchych albo półsuchych przez mniej więcej 55–80 milionów lat, Namib może być najstarszą pustynią świata i obejmuje niektóre z najsuchszych regionów Ziemi. Z powodu suszy jest niemal całkowicie niezamieszkany, poza niewielką liczbą rozproszonych osad, które historycznie służyły jako faktorie na szlakach kupców i misjonarzy przecinających pustynię.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_NAMIB_BUFF_NAME" Language="pl_PL">
+			<Text>Nomadzi pustyni</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_NAMIB_BUFF_DESCRIPTION" Language="pl_PL">
+			<Text>Nomadzi pustyni: +1 do [ICON_Movement] ruchu</Text>
+		</Replace>
+		<!-- = Rock of Gibraltar = -->
+		<Replace Tag="LOC_FEATURE_GIBRALTAR_NAME" Language="pl_PL">
+			<Text>Skała Gibraltarska</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_GIBRALTAR_DESCRIPTION" Language="pl_PL">
+			<Text>Nieprzechodni cud natury zajmujący jedno pole. Zapewnia +1 do [ICON_FOOD] żywności i +1 do [ICON_GOLD] złota na sąsiadujących polach.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_GIBRALTAR_QUOTE" Language="pl_PL">
+			<Text>„Rozejrzyjcie się, chłopcy, i zobaczcie, jak pięknie Skała wygląda w świetle wspaniałego ognia.”[NEWLINE]- George Augustus Eliott</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_GIBRALTAR_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Gibraltar to półwysep z niezwykłą formacją skalną u wylotu Morza Śródziemnego. Zdobyty Hiszpanii przez Anglików i Holendrów w 1704 roku i odstąpiony Anglii w 1713 roku, Gibraltar pozostaje posiadłością brytyjską (ku irytacji Hiszpanii, która chce go odzyskać). Panując nad wejściem z Morza Śródziemnego na Atlantyk, przez trzysta lat był ważną brytyjską bazą morską. Większość Gibraltaru pokrywa „Skała”, ogromna formacja łupku, piaskowca i wapienia wypiętrzona niewyobrażalną siłą tektoniki płyt. Skała ma około 430 metrów wysokości. Niegdyś Gibraltar był potężną fortyfikacją pozwalającą Brytanii panować nad wąskim przejściem między Morzem Śródziemnym a Atlantykiem, dziś jednak jest raczej rezerwatem przyrody i celem turystów niż bazą wojskową.</Text>
+		</Replace>
+		<!-- = Old Faithful = -->
+		<Replace Tag="LOC_FEATURE_OLD_FAITHFUL_NAME" Language="pl_PL">
+			<Text>Stary Wierny</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_OLD_FAITHFUL_DESCRIPTION" Language="pl_PL">
+			<Text>Cud natury zajmujący jedno pole. Zapewnia +3 do [ICON_SCIENCE] nauki, +2 do [ICON_FOOD] żywności, +1 do [ICON_Faith] wiary i +1 do [ICON_GOLD] złota. Duża premia za sąsiedztwo dla kampusów.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_OLD_FAITHFUL_QUOTE" Language="pl_PL">
+			<Text>„Podczas naszego pobytu wybuchał w regularnych odstępach dziewięć razy, a słupy wrzącej wody sięgały przy każdym wyrzucie od dziewięćdziesięciu do stu dwudziestu pięciu stóp. Każdy trwał od piętnastu do dwudziestu minut. Nadaliśmy mu imię Stary Wierny.”[NEWLINE]- Nathaniel P. Langford</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_OLD_FAITHFUL_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Stary Wierny to gejzer w Parku Narodowym Yellowstone w Wyoming w Stanach Zjednoczonych. Europejczycy zobaczyli go po raz pierwszy w 1870 roku (a rdzenni mieszkańcy około 10 000 lat wcześniej). Nazwano go tak z powodu regularności erupcji. Gejzer wyrzuca słup wrzącej wody na wysokość około 30–50 metrów co 60–90 minut (odstęp zależy od gwałtowności poprzedniej erupcji). Gejzery powstają, gdy podziemna woda trafia na magmę. Woda natychmiast zamienia się w parę, która pod ogromnym ciśnieniem wyrywa się najbliższym otworem. Starego Wiernego i pozostałe 250 gejzerów Yellowstone ogląda co roku około trzech milionów gości.</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_OLD_FAITHFUL_SCIENCE" Language="pl_PL">
+				<Text>+{1_num} do [ICON_SCIENCE] nauki z sąsiadującego cudu natury Stary Wierny.</Text>
+		</Replace>
+		<!-- = Lakes of Ounianga = -->
+		<Replace Tag="LOC_FEATURE_OUNIANGA_NAME" Language="pl_PL">
+			<Text>Jeziora Ounianga</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_OUNIANGA_DESCRIPTION" Language="pl_PL">
+			<Text>Cud natury zajmujący dwa pola. Zapewnia +2 do [ICON_FOOD] żywności, +2 do [ICON_CULTURE] kultury i +2 do [ICON_GOLD] złota. Zapewnia +1 do [ICON_FOOD] żywności na sąsiadujących polach. Zapewnia słodką wodę.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_OUNIANGA_QUOTE" Language="pl_PL">
+			<Text>„Na początku językiem pustyni była trawa kwitnąca pod ścianą wiatru, wysokie palmy kołyszące się w porze siewu i popiół niesiony powietrzem ku błękitnemu powitaniu ciepłego piasku. Była naszym pierwszym źródłem, naszą matką, która nas tuliła, a potem oddała epoce czekających miast.”[NEWLINE]- Al-Munsif al-Wahaybi</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_OUNIANGA_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Jeziora Ounianga to osiemnaście połączonych jezior w skrajnie suchym regionie Ennedi na Saharze. Zajmują kotlinę w górach zachodniego Tibesti i wschodniego Ennedi. Tworzą wyjątkowy, niezwykle piękny krajobraz o uderzających barwach i kształtach. Jeziora słone, skrajnie słone i słodkowodne zasilane są wodami podziemnymi i występują w dwóch grupach oddalonych o 40 kilometrów. Ounianga Kebir obejmuje cztery jeziora. Największe z nich, Yoan, ma 358 hektarów powierzchni i 27 metrów głębokości. Jego silnie słone wody utrzymują tylko glony i niektóre mikroorganizmy. Druga grupa, Ounianga Serir, obejmuje czternaście jezior rozdzielonych wydmami. Pływające trzciny pokrywają niemal połowę ich powierzchni i ograniczają parowanie. Jezioro Teli ma największą powierzchnię, ale jest płytsze niż 10 metrów. Dzięki wysokiej jakości słodkiej wodzie część tych jezior jest domem fauny wodnej, zwłaszcza ryb.</Text>
+		</Replace>
+		<!-- = Salar de Uyuni = -->
+		<Replace Tag="LOC_FEATURE_SALAR_DE_UYUNI_NAME" Language="pl_PL">
+			<Text>Salar de Uyuni</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_SALAR_DE_UYUNI_DESCRIPTION" Language="pl_PL">
+			<Text>Cud natury zajmujący cztery pola. Zapewnia +2 do [ICON_SCIENCE] nauki, +2 do [ICON_PRODUCTION] produkcji i +4 do [ICON_GOLD] złota. Duża premia za sąsiedztwo dla dzielnic handlowych.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_SALAR_DE_UYUNI_QUOTE" Language="pl_PL">
+			<Text>„Zadrżałem na tych pustkowiach, gdy usłyszałem głos soli na pustyni.”[NEWLINE]- Pablo Neruda</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_SALAR_DE_UYUNI_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>W południowo-zachodniej Boliwii, niedaleko granicy z Chile i pustyni Atakama, leży Salar de Uyuni — największa solna równina Ziemi, o powierzchni 10 582 kilometrów kwadratowych, mniej więcej sto razy większa niż Bonneville Salt Flats w Stanach Zjednoczonych. Salar powstał w wyniku przemian kilku prehistorycznych jezior. Pokryty kilkumetrową skorupą soli jest niezwykle płaski: średnie różnice wysokości na całym jego obszarze nie przekraczają jednego metra. Wielka powierzchnia, czyste niebo i wyjątkowa płaskość czynią go idealnym obiektem do kalibracji wysokościomierzy satelitów obserwujących Ziemię.</Text>
+		</Replace>
+		<Replace Tag="LOC_DISTRICT_SALAR_DE_UYUNI_GOLD" Language="pl_PL">
+				<Text>+{1_num} do [ICON_GOLD] złota z sąsiadującego cudu natury Salar de Uyuni.</Text>
+		</Replace>
+		<!-- = Mount Sinai = -->
+		<Replace Tag="LOC_FEATURE_SINAI_NAME" Language="pl_PL">
+			<Text>Góra Synaj</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_SINAI_DESCRIPTION" Language="pl_PL">
+			<Text>Nieprzechodni cud natury zajmujący jedno pole. Wygląda jak góra i zapewnia +2 do [ICON_Faith] wiary na sąsiadujących polach. Jednostki religijne, które staną obok góry Synaj, otrzymują zdolność „Dziesięć przykazań” (+15 do [ICON_RELIGION] siły religijnej).</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_SINAI_QUOTE" Language="pl_PL">
+			<Text>„Gdy Pan skończył mówić do Mojżesza na górze Synaj, dał mu dwie tablice Świadectwa, tablice kamienne zapisane palcem Bożym.”[NEWLINE]- Księga Wyjścia 31,18</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_SINAI_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Góra Synaj na egipskim Półwyspie Synaj należy do najczcigodniejszych miejsc świętych uznawanych przez wyznawców judaizmu, chrześcijaństwa i islamu. Uważa się, że to tutaj Mojżesz po raz pierwszy otrzymał od Boga Dziesięć Przykazań podczas wyjścia Izraelitów z Egiptu, dlatego szczyt jest ważnym celem pielgrzymów z całego świata.</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_SINAI_BUFF_NAME" Language="pl_PL">
+			<Text>Dziesięć przykazań</Text>
+		</Replace>
+		<Replace Tag="LOC_ABILITY_SINAI_BUFF_DESCRIPTION" Language="pl_PL">
+			<Text>Dziesięć przykazań: +15 do [ICON_RELIGION] siły religijnej.</Text>
+		</Replace>
+		<!-- = Sri Pada = -->
+		<Replace Tag="LOC_FEATURE_SRI_PADA_NAME" Language="pl_PL">
+			<Text>Sri Pada</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_SRI_PADA_DESCRIPTION" Language="pl_PL">
+			<Text>Nieprzechodni cud natury zajmujący jedno pole. Wygląda jak góra i zapewnia +1 do [ICON_FOOD] żywności oraz +1 do [ICON_Faith] wiary na sąsiadujących polach.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_SRI_PADA_QUOTE" Language="pl_PL">
+			<Text>„Widok niezmiernie cudowny, obdarzony najwyższym blaskiem.”[NEWLINE]- Mahabharata</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_SRI_PADA_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Sri Pada góruje nad Sri Lanką. To wielki szczyt o wyjątkowo stożkowym kształcie, czczony przez wiele religii ze względu na odcisk stopy znajdujący się na wierzchołku. Zagłębienie w skale na szczycie przypisuje się Buddzie, Śiwie i biblijnemu Adamowi, dlatego miejsce to czczą wyznawcy buddyzmu, hinduizmu i islamu. Co roku tysiące pielgrzymów wędruje godzinami pod górę, by oddać cześć w tym świętym miejscu.</Text>
+		</Replace>
+		<!-- = Vredefort Dome = -->
+		<Replace Tag="LOC_FEATURE_VREDEFORT_DOME_NAME" Language="pl_PL">
+			<Text>Kopuła Vredefort</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_VREDEFORT_DOME_DESCRIPTION" Language="pl_PL">
+			<Text>Cud natury zajmujący dwa pola. Zapewnia +2 do [ICON_FOOD] żywności, +1 do [ICON_PRODUCTION] produkcji, +2 do [ICON_SCIENCE] nauki i +1 do [ICON_CULTURE] kultury.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_VREDEFORT_DOME_QUOTE" Language="pl_PL">
+			<Text>„Gdy geolodzy niemal 150 lat temu po raz pierwszy wędrowali po spektakularnym pierścieniu wzgórz przecinającym rzekę Vaal na północ od Vredefort, od razu rozpoznali, że niezwykłe, potrzaskane i zadarte skały świadczą o wyjątkowo gwałtownym wydarzeniu w odległej przeszłości.”[NEWLINE]- Wolf Uwe Reimold</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_VREDEFORT_DOME_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Kopuła Vredefort to największy potwierdzony krater uderzeniowy na Ziemi. W chwili powstania miał ponad 300 kilometrów średnicy. To, co z niego zostało, leży w dzisiejszej prowincji Wolne Państwo w Republice Południowej Afryki, gdzie w krajobrazie dominuje rolnictwo. Szacuje się, że krater ma ponad 2 miliardy lat, a uderzenie nastąpiło w paleoproterozoiku, co czyni go drugim najstarszym znanym kraterem na Ziemi.</Text>
+		</Replace>
+		<!-- = Wulingyuan = -->
+		<Replace Tag="LOC_FEATURE_WULINGYUAN_NAME" Language="pl_PL">
+			<Text>Wulingyuan</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_WULINGYUAN_DESCRIPTION" Language="pl_PL">
+			<Text>Nieprzechodni cud natury zajmujący dwa pola. Zapewnia +1 do [ICON_CULTURE] kultury na sąsiadujących polach.</Text>
+		</Replace>
+		<Replace Tag="LOC_FEATURE_WULINGYUAN_QUOTE" Language="pl_PL">
+			<Text>„Z dziesięciu tysięcy dolin drzewa sięgają nieba, na tysiącu szczytów wołają kukułki, a po nocy górskiego deszczu z każdego wierzchołka spływa setka jedwabnych kaskad.”[NEWLINE]- Wang Wei</Text>
+		</Replace>
+		<Replace Tag="LOC_PEDIA_FEATURES_PAGE_FEATURE_WULINGYUAN_CHAPTER_HISTORY_PARA_1" Language="pl_PL">
+			<Text>Wulingyuan to miejsce krajobrazowe i historyczne w południowo-środkowych Chinach. Słynie z ponad 3000 filarów i szczytów z piaskowca kwarcytowego, wielu wyższych niż 200 metrów, a także z wąwozów, jarów, sadzawek, jezior, rzek i wodospadów. Znajduje się tu 40 jaskiń i dwa naturalne mosty: Xianrenqiao (Most Nieśmiertelnych) i Tianqiashengkong (Most przez Niebo).</Text>
+		</Replace>
+		<Replace Tag="LOC_MAP_TEMPERATURE_EXTRA_COLD_NAME" Language="pl_PL">
+		  <Text>Tylko tundra</Text>
+		</Replace>
+		<Replace Tag="LOC_MAP_TEMPERATURE_EXTRA_COLD_DESCRIPTION" Language="pl_PL">
+			<Text>Mapa jest w całości pokryta tundrą</Text>
+		</Replace>
+		<Replace Tag="LOC_GAME_BBM_EXTRA_HILLS_NAME" language="pl_PL">
+			<Text>Dodatkowe wzgórza</Text>
+		</Replace>
+		<Replace Tag="LOC_GAME_BBM_EXTRA_HILLS_DESC" language="pl_PL">
+			<Text>Dodaje dodatkowe wzgórza po tektonice, tworząc mniej płaski teren i większą różnorodność strategiczną.</Text>
+		</Replace>
+		<Replace Tag="LOC_MAP_WRAPAROUND_NAME" language="pl_PL">
+			<Text>Zawijanie</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_BREAK_CLUMPS_NAME" Language="pl_PL">
+			<Text>Rozbij skupiska gór</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_BREAK_CLUMPS_DESC" Language="pl_PL">
+			<Text>Eroduje duże skupiska gór, zamieniając wewnętrzne góry (4+ sąsiadujących gór) na wzgórza, co poprawia możliwość startu przy pasmach górskich.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_BREAK_DESERT_NAME" Language="pl_PL">
+			<Text>Rozbij połacie pustyni</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_BREAK_DESERT_DESC" Language="pl_PL">
+			<Text>NIE UŻYWAĆ, JEŚLI W GRZE JEST MALI. Rozbija duże, ciągłe obszary pustyni na małe, rozproszone płaty. Pola pustyni z co najmniej 3 sąsiadującymi polami pustyni zamieniają się w równiny, dzięki czemu żaden gracz nie utknie przy pustyni, na której nie da się zakładać miast, a małe skupiska pustyni zostają na potrzeby cudów.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_LUX_EXP1_NAME" Language="pl_PL">
+			<Text>Gwarancja minimum luksusów</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_LUX_EXP1_DESC" Language="pl_PL">
+			<Text>Gwarantuje każdemu graczowi co najmniej 7 pól z surowcami luksusowymi w promieniu 6 heksów od stolicy. Gracze poniżej tego progu otrzymują w pobliżu dodatkowe surowce luksusowe odpowiednie dla kontynentu. Szczęśliwe, dobre starty pozostają bez zmian. Działa na wszystkich mapach.</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_WRAP_DEFAULT_NAME" language="pl_PL">
+			<Text>Domyślne</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_WRAP_DEFAULT_DESC" language="pl_PL">
+			<Text>Domyślne zawijanie dla wybranej mapy</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_WRAP_YES_NAME" language="pl_PL">
+			<Text>Zawijanie</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_WRAP_YES_DESC" language="pl_PL">
+			<Text>Mapa z opłynięciem</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_WRAP_NO_NAME" language="pl_PL">
+			<Text>Bez zawijania</Text>
+		</Replace>
+		<Replace Tag="LOC_BBM_WRAP_NO_DESC" language="pl_PL">
+			<Text>Mapa bez opłynięcia</Text>
 		</Replace>
 	</LocalizedText>
 </GameData>
