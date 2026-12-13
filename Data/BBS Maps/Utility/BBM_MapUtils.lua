@@ -6,6 +6,7 @@ MapScripts = {};
 MapScripts.MAP_HIGHLANDS = "Highlands_XP2.lua"
 MapScripts.MAP_RICH_HIGHLANDS = "rich_highlands_xp2.lua"
 MapScripts.MAP_RICH_RIVERLANDS = "rich_riverlands.lua"
+MapScripts.MAP_MESOPOTAMIA = "mesopotamia.lua"
 MapScripts.MAP_LAKES = "Lakes.lua"
 MapScripts.MAP_INLAND_SEA = "InlandSea.lua"
 MapScripts.MAP_SEVEN_SEAS = "Seven_Seas.lua"
@@ -894,7 +895,8 @@ function HexMap:SetMinimumDistanceMajorToMajorCivs()
         or self.mapScript == MapScripts.MAP_LAKES 
         or self.mapScript == MapScripts.MAP_RICH_HIGHLANDS then
             return 15;
-        elseif self.mapScript == MapScripts.MAP_RICH_RIVERLANDS then
+        elseif self.mapScript == MapScripts.MAP_RICH_RIVERLANDS
+        or self.mapScript == MapScripts.MAP_MESOPOTAMIA then
             -- Duel keeps its default grid, which is too small for 14. Tiny and Small use enlarged grids (see rich_riverlands.lua).
             -- Tiny is only 34 rows tall and starts must avoid tundra, so Tiny and Small get 13.
             if Map.GetMapSize() == 0 then return 11; end
@@ -4555,4 +4557,291 @@ function BoostLuxuryFloor()
     end
     print("  Total luxury tiles added: " .. totalAdded);
     print("===========================================================");
+end
+
+-------------------------------------------------------------------------------
+-- MAP CENSUS (LOG ONLY)
+-- Prints "CENSUS|..." lines to Lua.log so map scripts can be compared with real numbers.
+-- Never changes the map. Call it once at the very end of GenerateMap(), after start placement.
+-- Wrapped in pcall: a bug in here can never break map generation.
+-------------------------------------------------------------------------------
+function PrintMapCensus(label)
+    local ok, err = pcall(BBM_RunMapCensus, label);
+    if not ok then
+        print("CENSUS|ERROR|" .. tostring(err));
+    end
+end
+
+function BBM_CensusSorted(tbl)
+    local keys = {};
+    for k, _ in pairs(tbl) do table.insert(keys, k); end
+    table.sort(keys, function(a, b) return tostring(a) < tostring(b); end);
+    return keys;
+end
+
+function BBM_CensusJoin(tbl)
+    local parts = {};
+    for _, k in ipairs(BBM_CensusSorted(tbl)) do
+        table.insert(parts, tostring(k) .. "=" .. tostring(tbl[k]));
+    end
+    return table.concat(parts, ";");
+end
+
+-- GetValue returns NO value (not nil) for settings a map does not define, so check it before tostring.
+function BBM_CensusCfg(key)
+    local v = MapConfiguration.GetValue(key);
+    if v == nil then return 'n/a'; end
+    return tostring(v);
+end
+
+function BBM_CensusPct(part, whole)
+    if whole == nil or whole <= 0 then return "0.0"; end
+    return string.format("%.1f", part * 100 / whole);
+end
+
+function BBM_RunMapCensus(label)
+    local iW, iH = Map.GetGridSize();
+    local totalTiles = iW * iH;
+
+    -- Lookups from engine index to name / class
+    local featureName = {};
+    for row in GameInfo.Features() do featureName[row.Index] = row.FeatureType; end
+    local terrainName = {};
+    for row in GameInfo.Terrains() do terrainName[row.Index] = row.TerrainType; end
+    local resInfo = {};
+    for row in GameInfo.Resources() do
+        resInfo[row.Index] = { name = row.ResourceType, class = (row.ResourceClassType or "NONE"):gsub("RESOURCECLASS_", "") };
+    end
+
+    local sizeName = "?";
+    if GameInfo.Maps[Map.GetMapSize()] ~= nil then sizeName = GameInfo.Maps[Map.GetMapSize()].MapSizeType; end
+    local majors = PlayerManager.GetAliveMajorsCount();
+    local minors = PlayerManager.GetAliveMinorsCount();
+
+    print("CENSUS|BEGIN|" .. tostring(label or MapConfiguration.GetValue("MAP_SCRIPT")) .. "|run=" .. tostring(os.time()) .. "_" .. tostring(TerrainBuilder.GetRandomNumber(10000, "Census run id")));
+    print("CENSUS|SETTINGS|script=" .. BBM_CensusCfg("MAP_SCRIPT")
+        .. "|size=" .. sizeName .. "|grid=" .. iW .. "x" .. iH .. "|tiles=" .. totalTiles
+        .. "|majors=" .. majors .. "|minors=" .. minors
+        .. "|wrapX=" .. tostring(Map:IsWrapX())
+        .. "|world_age=" .. BBM_CensusCfg("world_age")
+        .. "|temperature=" .. BBM_CensusCfg("temperature")
+        .. "|rainfall=" .. BBM_CensusCfg("rainfall")
+        .. "|sea_level=" .. BBM_CensusCfg("sea_level")
+        .. "|resources=" .. BBM_CensusCfg("resources")
+        .. "|stratres=" .. BBM_CensusCfg("BBSStratRes")
+        .. "|ridge=" .. BBM_CensusCfg("BBSRidge")
+        .. "|teamspawn=" .. BBM_CensusCfg("BBM_Team_Spawn")
+        .. "|luxexp=" .. BBM_CensusCfg("BBMLuxExp1"));
+
+    -- ---------------------------------------------------------------- terrain / features / resources
+    local land, water, hills, mountains, flat, riverLand, naturalWonder = 0, 0, 0, 0, 0, 0, 0;
+    local terrains, features = {}, {};
+    local resLand, resWater, resTypes = {}, {}, {};
+    local contLand, contRes = {}, {};
+    local luxTypesSeen = {};
+
+    for i = 0, totalTiles - 1 do
+        local plot = Map.GetPlotByIndex(i);
+        if plot ~= nil then
+            local isWater = plot:IsWater();
+            local tName = terrainName[plot:GetTerrainType()] or "?";
+            terrains[tName] = (terrains[tName] or 0) + 1;
+
+            local fIdx = plot:GetFeatureType();
+            if fIdx ~= nil and fIdx >= 0 then
+                local fName = (featureName[fIdx] or "?"):gsub("FEATURE_", "");
+                features[fName] = (features[fName] or 0) + 1;
+            end
+
+            if isWater then
+                water = water + 1;
+            else
+                land = land + 1;
+                if plot:IsMountain() then
+                    mountains = mountains + 1;
+                elseif plot:IsHills() then
+                    hills = hills + 1;
+                else
+                    flat = flat + 1;
+                end
+                if plot:IsRiver() then riverLand = riverLand + 1; end
+                local cid = plot:GetContinentType();
+                contLand[cid] = (contLand[cid] or 0) + 1;
+            end
+            if plot:IsNaturalWonder() then naturalWonder = naturalWonder + 1; end
+
+            local rIdx = plot:GetResourceType();
+            if rIdx ~= nil and rIdx >= 0 and resInfo[rIdx] ~= nil then
+                local info = resInfo[rIdx];
+                local bucket = isWater and resWater or resLand;
+                bucket[info.class] = (bucket[info.class] or 0) + 1;
+                resTypes[info.name:gsub("RESOURCE_", "")] = (resTypes[info.name:gsub("RESOURCE_", "")] or 0) + 1;
+                if info.class == "LUXURY" then luxTypesSeen[info.name] = true; end
+                if not isWater then
+                    local cid = plot:GetContinentType();
+                    contRes[cid] = contRes[cid] or {};
+                    contRes[cid][info.class] = (contRes[cid][info.class] or 0) + 1;
+                end
+            end
+        end
+    end
+
+    local luxTypeCount = 0;
+    for _ in pairs(luxTypesSeen) do luxTypeCount = luxTypeCount + 1; end
+
+    print("CENSUS|LAND|land=" .. land .. "|water=" .. water .. "|land_pct=" .. BBM_CensusPct(land, totalTiles)
+        .. "|hills=" .. hills .. "|hills_pct_of_land=" .. BBM_CensusPct(hills, land)
+        .. "|mountains=" .. mountains .. "|mountains_pct_of_land=" .. BBM_CensusPct(mountains, land)
+        .. "|flat=" .. flat .. "|flat_pct_of_land=" .. BBM_CensusPct(flat, land)
+        .. "|land_per_major=" .. string.format("%.0f", land / math.max(1, majors))
+        .. "|natural_wonder_tiles=" .. naturalWonder);
+    print("CENSUS|TERRAIN|" .. BBM_CensusJoin(terrains));
+
+    -- Settleable tiles = grass + plains, flat or hills (same idea as NormalizeSettleableTiles)
+    local settle = 0;
+    for _, name in ipairs({ "TERRAIN_GRASS", "TERRAIN_GRASS_HILLS", "TERRAIN_PLAINS", "TERRAIN_PLAINS_HILLS" }) do
+        settle = settle + (terrains[name] or 0);
+    end
+    print("CENSUS|SETTLEABLE|grass_plains_flat_and_hills=" .. settle .. "|pct_of_land=" .. BBM_CensusPct(settle, land) .. "|pct_of_grid=" .. BBM_CensusPct(settle, totalTiles));
+
+    -- ---------------------------------------------------------------- rivers
+    print("CENSUS|RIVERS|river_land_tiles=" .. riverLand .. "|pct_of_land=" .. BBM_CensusPct(riverLand, land)
+        .. "|rivers_in_manager=" .. tostring(RiverManager ~= nil and RiverManager.GetNumRivers ~= nil and RiverManager.GetNumRivers() or "n/a"));
+
+    -- ---------------------------------------------------------------- features
+    local forest = features["FOREST"] or 0;
+    local jungle = features["JUNGLE"] or 0;
+    local marsh = features["MARSH"] or 0;
+    local floodTotal = 0;
+    for name, n in pairs(features) do
+        if string.find(name, "FLOODPLAINS", 1, true) then floodTotal = floodTotal + n; end
+    end
+    print("CENSUS|FEATURES|" .. BBM_CensusJoin(features));
+    print("CENSUS|FEATURE_SUMMARY|forest=" .. forest .. "|forest_pct_of_land=" .. BBM_CensusPct(forest, land)
+        .. "|jungle=" .. jungle .. "|jungle_pct_of_land=" .. BBM_CensusPct(jungle, land)
+        .. "|marsh=" .. marsh .. "|marsh_pct_of_land=" .. BBM_CensusPct(marsh, land)
+        .. "|floodplains=" .. floodTotal .. "|floodplains_pct_of_land=" .. BBM_CensusPct(floodTotal, land));
+
+    -- ---------------------------------------------------------------- resources
+    local landResTotal, waterResTotal = 0, 0;
+    for _, n in pairs(resLand) do landResTotal = landResTotal + n; end
+    for _, n in pairs(resWater) do waterResTotal = waterResTotal + n; end
+    print("CENSUS|RES_LAND|total=" .. landResTotal .. "|per_100_land=" .. string.format("%.1f", landResTotal * 100 / math.max(1, land))
+        .. "|per_major=" .. string.format("%.1f", landResTotal / math.max(1, majors)) .. "|" .. BBM_CensusJoin(resLand));
+    print("CENSUS|RES_WATER|total=" .. waterResTotal .. "|per_100_water=" .. string.format("%.1f", waterResTotal * 100 / math.max(1, water))
+        .. "|" .. BBM_CensusJoin(resWater));
+    print("CENSUS|RES_LUX_TYPES|distinct_luxury_types=" .. luxTypeCount);
+    print("CENSUS|RES_TYPES|" .. BBM_CensusJoin(resTypes));
+
+    -- ---------------------------------------------------------------- continents
+    for _, cid in ipairs(BBM_CensusSorted(contLand)) do
+        print("CENSUS|CONTINENT|id=" .. tostring(cid) .. "|land=" .. contLand[cid] .. "|pct_of_land=" .. BBM_CensusPct(contLand[cid], land)
+            .. "|" .. BBM_CensusJoin(contRes[cid] or {}));
+    end
+
+    -- ---------------------------------------------------------------- water bodies
+    local visited = {};
+    local lakeHist = { ["1"] = 0, ["2"] = 0, ["3-4"] = 0, ["5-9"] = 0, ["10+"] = 0 };
+    local lakeCount, lakeTiles, seaCount, seaTiles = 0, 0, 0, 0;
+    local seaSizes = {};
+    local oceanTiles = 0;
+    local sizeOfBodyKey = function(n)
+        if n == 1 then return "1"; elseif n == 2 then return "2"; elseif n <= 4 then return "3-4"; elseif n <= 9 then return "5-9"; end
+        return "10+";
+    end
+    for i = 0, totalTiles - 1 do
+        local plot = Map.GetPlotByIndex(i);
+        if plot ~= nil and plot:IsWater() and visited[i] == nil then
+            local queue = { plot };
+            visited[i] = true;
+            local head, size, anyLake = 1, 0, plot:IsLake();
+            while head <= #queue do
+                local p = queue[head];
+                head = head + 1;
+                size = size + 1;
+                if p:IsLake() then anyLake = true; end
+                for dir = 0, DirectionTypes.NUM_DIRECTION_TYPES - 1 do
+                    local adj = Map.GetAdjacentPlot(p:GetX(), p:GetY(), dir);
+                    if adj ~= nil and adj:IsWater() and visited[adj:GetIndex()] == nil then
+                        visited[adj:GetIndex()] = true;
+                        table.insert(queue, adj);
+                    end
+                end
+            end
+            if anyLake then
+                lakeCount = lakeCount + 1;
+                lakeTiles = lakeTiles + size;
+                local key = sizeOfBodyKey(size);
+                lakeHist[key] = lakeHist[key] + 1;
+            else
+                seaCount = seaCount + 1;
+                seaTiles = seaTiles + size;
+                table.insert(seaSizes, size);
+            end
+        end
+    end
+    table.sort(seaSizes, function(a, b) return a > b; end);
+    local seaSizesTxt = {};
+    for k = 1, math.min(#seaSizes, 12) do table.insert(seaSizesTxt, tostring(seaSizes[k])); end
+    print("CENSUS|LAKES|lake_bodies=" .. lakeCount .. "|lake_tiles=" .. lakeTiles .. "|lake_tiles_pct_of_grid=" .. BBM_CensusPct(lakeTiles, totalTiles)
+        .. "|size_1=" .. lakeHist["1"] .. "|size_2=" .. lakeHist["2"] .. "|size_3_4=" .. lakeHist["3-4"]
+        .. "|size_5_9=" .. lakeHist["5-9"] .. "|size_10plus_as_lake=" .. lakeHist["10+"]);
+    print("CENSUS|SEAS|sea_bodies=" .. seaCount .. "|sea_tiles=" .. seaTiles .. "|largest=" .. table.concat(seaSizesTxt, ","));
+
+    -- ---------------------------------------------------------------- around each major start (radius 3 and 6)
+    local startIDs = PlayerManager.GetAliveMajorIDs();
+    local function around(sp, radius)
+        local r = { lux = 0, strat = 0, bonus = 0, hills = 0, mtn = 0, river = 0, water = 0, forest = 0, jungle = 0, marsh = 0, land = 0 };
+        local sx, sy = sp:GetX(), sp:GetY();
+        for i = 0, totalTiles - 1 do
+            local p = Map.GetPlotByIndex(i);
+            if p ~= nil and Map.GetPlotDistance(sx, sy, p:GetX(), p:GetY()) <= radius then
+                if p:IsWater() then
+                    r.water = r.water + 1;
+                else
+                    r.land = r.land + 1;
+                    if p:IsMountain() then r.mtn = r.mtn + 1; elseif p:IsHills() then r.hills = r.hills + 1; end
+                    if p:IsRiver() then r.river = r.river + 1; end
+                end
+                local fIdx = p:GetFeatureType();
+                if fIdx ~= nil and fIdx >= 0 then
+                    local fn = featureName[fIdx];
+                    if fn == "FEATURE_FOREST" then r.forest = r.forest + 1;
+                    elseif fn == "FEATURE_JUNGLE" then r.jungle = r.jungle + 1;
+                    elseif fn == "FEATURE_MARSH" then r.marsh = r.marsh + 1; end
+                end
+                local rIdx = p:GetResourceType();
+                if rIdx ~= nil and rIdx >= 0 and resInfo[rIdx] ~= nil then
+                    local c = resInfo[rIdx].class;
+                    if c == "LUXURY" then r.lux = r.lux + 1; elseif c == "STRATEGIC" then r.strat = r.strat + 1; elseif c == "BONUS" then r.bonus = r.bonus + 1; end
+                end
+            end
+        end
+        return r;
+    end
+    local fields = { "land", "water", "hills", "mtn", "river", "forest", "jungle", "marsh", "lux", "strat", "bonus" };
+    for _, radius in ipairs({ 3, 6 }) do
+        local sums, n = {}, 0;
+        for _, f in ipairs(fields) do sums[f] = 0; end
+        for _, pid in ipairs(startIDs) do
+            local sp = Players[pid]:GetStartingPlot();
+            if sp ~= nil then
+                local r = around(sp, radius);
+                n = n + 1;
+                local parts = {};
+                for _, f in ipairs(fields) do
+                    sums[f] = sums[f] + r[f];
+                    table.insert(parts, f .. "=" .. r[f]);
+                end
+                print("CENSUS|START_R" .. radius .. "|player=" .. pid .. "|xy=" .. sp:GetX() .. "," .. sp:GetY() .. "|" .. table.concat(parts, "|"));
+            end
+        end
+        if n > 0 then
+            local parts = {};
+            for _, f in ipairs(fields) do table.insert(parts, f .. "=" .. string.format("%.1f", sums[f] / n)); end
+            print("CENSUS|START_R" .. radius .. "_AVG|starts=" .. n .. "|" .. table.concat(parts, "|"));
+        end
+    end
+
+    print("CENSUS|END");
 end

@@ -20,6 +20,12 @@
         <Replace Tag="LOC_MAP_RICH_RIVERLANDS_DESCRIPTION" Language="en_US">
             <Text>Highlands with abundant rivers, lakes, and resources. Each map size uses one tier smaller grid for a denser, more contested landscape.</Text>
         </Replace>
+		<Replace Tag="LOC_MAP_MESOPOTAMIA_NAME" Language="en_US">
+            <Text>Mesopotamia</Text>
+        </Replace>
+        <Replace Tag="LOC_MAP_MESOPOTAMIA_DESCRIPTION" Language="en_US">
+            <Text>A fertile river valley that wraps by land. Long rivers, good farmland, few lakes, and inland seas. Each map size uses one tier smaller grid.</Text>
+        </Replace>
 		<Replace Tag="LOC_MAP_RICH_HIGHLANDS_NAME" Language="en_US">
             <Text>Rich Highlands</Text>
         </Replace>
