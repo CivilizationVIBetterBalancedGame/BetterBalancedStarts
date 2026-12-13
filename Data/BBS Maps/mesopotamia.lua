@@ -49,6 +49,9 @@ local g_iRiverID = 0;
 local WATER_MIN_LAKE_TILES = 3;
 local WATER_MAX_LAKE_TILES = 5;
 local WATER_LAKE_TILES_PER_LAKE = 220; -- one lake per this many grid tiles (Tiny ~8, Small ~12, Large ~21)
+local WATER_TILES_PER_POND = 120;   -- one single-tile pond per this many grid tiles
+local WATER_POND_SPACING = 3;       -- ponds are at least this far from any other water
+local WATER_POND_MAX_LAT = 0.6;     -- keep ponds out of the tundra band
 local WATER_SEA_MIN_TILES = 10;
 local WATER_SEA_TARGET_TILES = 14;
 local WATER_SEA_MAX_TILES = 24;
@@ -75,6 +78,12 @@ function GetWaterSeaBodies()
 	};
 	local sizeType = GameInfo.Maps[Map.GetMapSize()].MapSizeType;
 	return counts[sizeType] or 5;
+end
+
+-- Number of single-tile ponds, scaled to the grid (Tiny ~15, Small ~23, Large ~38; Riverlands has 70-97).
+function GetWaterPondBudget()
+	local iW, iH = Map.GetGridSize();
+	return math.floor(iW * iH / WATER_TILES_PER_POND + 0.5);
 end
 
 -- Number of small lakes kept (the biggest bodies that are not seas), scaled to the grid.
@@ -579,11 +588,15 @@ function ReshapeTinyWater(plotTypes, landTypeAt)
 	end
 
 	local tilesRemoved = 0;
+	local singleCandidates = {};
 	local function removeFrom(b, firstIndex)
 		for i = firstIndex, #b.tiles do
 			local t = b.tiles[i];
 			plotTypes[idx(t.x, t.y)] = landTypeAt(t.x, t.y);
 			tilesRemoved = tilesRemoved + 1;
+			if b.kind == "lake" then
+				table.insert(singleCandidates, t); -- low spots of the lake fractal: where a pond may be put back
+			end
 		end
 	end
 
@@ -623,13 +636,56 @@ function ReshapeTinyWater(plotTypes, landTypeAt)
 		end
 	end
 
+	-- A few single-tile ponds, far fewer than Riverlands (one per ~24 tiles there, one per
+	-- WATER_TILES_PER_POND here). Each goes on a flat tile where the fractal had water, at least
+	-- WATER_POND_SPACING tiles from any other water, so ponds stay scattered and never form chains
+	-- or cut up a patch of flat land.
+	local pondBudget = GetWaterPondBudget();
+	local pondsPlaced = 0;
+	if pondBudget > 0 and #singleCandidates > 0 then
+		local waterTiles = {};
+		for x = 0, iW - 1 do
+			for y = 0, iH - 1 do
+				if isWater(x, y) then
+					table.insert(waterTiles, {x = x, y = y});
+				end
+			end
+		end
+		-- Shuffle (Fisher-Yates) so the choice is random, not tied to the order of the fractal bodies.
+		for i = #singleCandidates, 2, -1 do
+			local j = 1 + TerrainBuilder.GetRandomNumber(i, "Pond shuffle");
+			singleCandidates[i], singleCandidates[j] = singleCandidates[j], singleCandidates[i];
+		end
+		for _, t in ipairs(singleCandidates) do
+			if pondsPlaced >= pondBudget then
+				break
+			end
+			if landTypeAt(t.x, t.y) == g_PLOT_TYPE_LAND and latitude(t.y) <= WATER_POND_MAX_LAT
+				and t.y >= WATER_SEA_MARGIN and t.y <= iH - 1 - WATER_SEA_MARGIN then
+				local clear = true;
+				for _, w in ipairs(waterTiles) do
+					if Map.GetPlotDistance(t.x, t.y, w.x, w.y) < WATER_POND_SPACING then
+						clear = false;
+						break
+					end
+				end
+				if clear then
+					plotTypes[idx(t.x, t.y)] = g_PLOT_TYPE_OCEAN;
+					table.insert(waterTiles, t);
+					pondsPlaced = pondsPlaced + 1;
+				end
+			end
+		end
+	end
+
 	local seaSizes = {};
 	for _, s in ipairs(seas) do
 		table.insert(seaSizes, #s.tiles);
 	end
 	print("Water reshape: " .. #seas .. " sea bodies (" .. naturalSeas .. " natural), sizes " .. table.concat(seaSizes, ",")
 		.. "; " .. lakesKept .. " of " .. #lakeList .. " small bodies kept as lakes (budget " .. lakeBudget .. ", "
-		.. WATER_MIN_LAKE_TILES .. "-" .. WATER_MAX_LAKE_TILES .. " tiles), " .. tilesRemoved .. " water tiles removed; "
+		.. WATER_MIN_LAKE_TILES .. "-" .. WATER_MAX_LAKE_TILES .. " tiles), " .. pondsPlaced .. " single-tile ponds (budget "
+		.. pondBudget .. "), " .. tilesRemoved .. " water tiles removed; "
 		.. polarBodies .. " big polar bodies left alone");
 end
 
