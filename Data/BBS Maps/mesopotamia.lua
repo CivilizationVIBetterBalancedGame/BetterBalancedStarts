@@ -35,16 +35,23 @@ local g_riverStartPlots = {};
 local g_iRiverID = 0;
 
 ------------------------------------------------------------------------------
--- Tiny (2v2) and Small (3v3): water reshaping.
+-- Water reshaping, on every map size.
 -- BBM only counts water bodies of 10+ tiles as coast (the game's OCEAN_MIN_WATER_SIZE), so coastal-bias
 -- civs (Spain, Japan, Norway, Phoenicia...) rarely found a start and BBM fell back to Firaxis placement.
--- Bodies of 6-9 tiles are neither coast nor wanted lakes, so on Tiny and Small:
---   * a few bodies, spaced apart, are grown to sea size (real coast for naval civs),
---   * every other body is cut down to at most WATER_MAX_LAKE_TILES.
+-- Water on the map is a deliberate mix, not whatever the lake fractal left:
+--   * a fixed number of inland seas (GetWaterSeaBodies), spaced apart, 10..WATER_SEA_MAX_TILES tiles each
+--     (real coast for naval civs),
+--   * a small budget of lakes (GetWaterLakeBudget), each WATER_MIN_LAKE_TILES..WATER_MAX_LAKE_TILES tiles,
+--   * every other body is removed: no one- or two-tile lakes, and no random lakes on flat farmland.
+-- Mesopotamia differs from Rich Riverlands here: Riverlands only reshapes Tiny and Small, and keeps
+-- every small body (plus AddFlatLakes), which is where its 70-100 single-tile lakes came from.
 ------------------------------------------------------------------------------
+local WATER_MIN_LAKE_TILES = 3;
 local WATER_MAX_LAKE_TILES = 5;
+local WATER_LAKE_TILES_PER_LAKE = 220; -- one lake per this many grid tiles (Tiny ~8, Small ~12, Large ~21)
 local WATER_SEA_MIN_TILES = 10;
-local WATER_SEA_TARGET_TILES = 12;
+local WATER_SEA_TARGET_TILES = 14;
+local WATER_SEA_MAX_TILES = 24;
 local WATER_SEA_SPACING = 12; -- below the 14 tile minimum distance between majors
 local WATER_SEA_MARGIN = 4;   -- keep new seas away from the map edge
 -- Seas must stay clear of tundra (starts at latitude 0.66 here, and BBM rejects starts with tundra within
@@ -52,16 +59,28 @@ local WATER_SEA_MARGIN = 4;   -- keep new seas away from the map edge
 local WATER_SEA_MAX_LAT = 0.45;
 
 function UseWaterReshape()
-	local sizeType = GameInfo.Maps[Map.GetMapSize()].MapSizeType;
-	return sizeType == "MAPSIZE_TINY" or sizeType == "MAPSIZE_SMALL";
+	return true;
 end
 
--- Number of guaranteed sea-sized bodies: 3 on Tiny (2v2), 4 on Small (3v3, a bit more map and two more civs).
+-- Number of inland seas per map size.
 function GetWaterSeaBodies()
-	if GameInfo.Maps[Map.GetMapSize()].MapSizeType == "MAPSIZE_SMALL" then
-		return 4;
-	end
-	return 3;
+	local counts = {
+		MAPSIZE_DUEL     = 2,
+		MAPSIZE_TINY     = 3,
+		MAPSIZE_SMALL    = 4,
+		MAPSIZE_STANDARD = 5,
+		MAPSIZE_LARGE    = 6,
+		MAPSIZE_HUGE     = 7,
+		MAPSIZE_ENORMOUS = 9,
+	};
+	local sizeType = GameInfo.Maps[Map.GetMapSize()].MapSizeType;
+	return counts[sizeType] or 5;
+end
+
+-- Number of small lakes kept (the biggest bodies that are not seas), scaled to the grid.
+function GetWaterLakeBudget()
+	local iW, iH = Map.GetGridSize();
+	return math.max(2, math.floor(iW * iH / WATER_LAKE_TILES_PER_LAKE + 0.5));
 end
 
 ------------------------------------------------------------------------------
@@ -154,15 +173,8 @@ function GenerateMap()
 	-- Rivers from coastline.
 	AddRivers();
 
-	-- Standard large lakes, then flat-only small lake passes.
-	-- AddFlatLakes skips hills and mountains, preserving the highlands character.
-	local numLargeLakes = math.ceil(GameInfo.Maps[Map.GetMapSize()].Continents / 2);
-	-- AddLakes' large lake can reach 7 tiles; Tiny and Small keep lakes at WATER_MAX_LAKE_TILES or fewer.
-	if UseWaterReshape() then
-		numLargeLakes = 0;
-	end
-	AddLakes(numLargeLakes);
-	AddFlatLakes(4);
+	-- No AddLakes / AddFlatLakes here: all lakes and seas are decided in GeneratePlotTypes
+	-- (ReshapeTinyWater). Riverlands' random flat-land lake passes are what ate its farmland.
 	AreaBuilder.Recalculate();
 
 	AddFeatures();
@@ -399,6 +411,8 @@ function ReshapeTinyWater(plotTypes, landTypeAt)
 		end
 	end
 	local naturalSeas = #seas;
+	local naturalList = seas;
+	seas = {}; -- rebuilt below: only as many natural seas as the target, spaced apart
 
 	local function bodyDistance(tilesA, tilesB)
 		local best = 1000;
@@ -508,6 +522,22 @@ function ReshapeTinyWater(plotTypes, landTypeAt)
 		return body;
 	end
 
+	-- Keep natural seas (biggest first) up to the target, spaced apart. Surplus ones go back to being
+	-- ordinary lake bodies and are dealt with by the lake pass below.
+	table.sort(naturalList, function(a, b)
+		if #a.tiles ~= #b.tiles then
+			return #a.tiles > #b.tiles;
+		end
+		return a.n < b.n;
+	end);
+	for _, b in ipairs(naturalList) do
+		if #seas < seaBodyTarget and farFromSeas(b.tiles) then
+			table.insert(seas, b);
+		else
+			b.kind = "lake";
+		end
+	end
+
 	-- Promote the biggest existing bodies that are far enough from the seas chosen so far.
 	local candidates = {};
 	for _, b in ipairs(bodies) do
@@ -536,7 +566,7 @@ function ReshapeTinyWater(plotTypes, landTypeAt)
 
 	-- Not enough suitable bodies: carve new ones.
 	local attempts = 0;
-	while #seas < seaBodyTarget and attempts < 6 do
+	while #seas < seaBodyTarget and attempts < seaBodyTarget + 4 do
 		attempts = attempts + 1;
 		local b = seedNewSea();
 		if b == nil then
@@ -548,17 +578,48 @@ function ReshapeTinyWater(plotTypes, landTypeAt)
 		end
 	end
 
-	-- Everything that is not a sea is a lake: keep a connected core of at most WATER_MAX_LAKE_TILES.
-	local lakesKept = 0;
 	local tilesRemoved = 0;
+	local function removeFrom(b, firstIndex)
+		for i = firstIndex, #b.tiles do
+			local t = b.tiles[i];
+			plotTypes[idx(t.x, t.y)] = landTypeAt(t.x, t.y);
+			tilesRemoved = tilesRemoved + 1;
+		end
+	end
+
+	-- A sea that grew past the cap is trimmed (the tile list is breadth-first, so a prefix stays connected).
+	for _, s in ipairs(seas) do
+		if #s.tiles > WATER_SEA_MAX_TILES then
+			removeFrom(s, WATER_SEA_MAX_TILES + 1);
+		end
+	end
+
+	-- Everything that is not a sea is a lake candidate. Keep the biggest ones, up to the budget, trimmed to
+	-- a connected core of at most WATER_MAX_LAKE_TILES. Bodies under WATER_MIN_LAKE_TILES are removed.
+	local lakeList = {};
 	for _, b in ipairs(bodies) do
 		if b.kind == "lake" then
+			table.insert(lakeList, b);
+		end
+	end
+	table.sort(lakeList, function(a, b)
+		local sa = math.min(#a.tiles, WATER_MAX_LAKE_TILES);
+		local sb = math.min(#b.tiles, WATER_MAX_LAKE_TILES);
+		if sa ~= sb then
+			return sa > sb;
+		end
+		return a.n < b.n;
+	end);
+	local lakeBudget = GetWaterLakeBudget();
+	local lakesKept = 0;
+	for _, b in ipairs(lakeList) do
+		if lakesKept < lakeBudget and #b.tiles >= WATER_MIN_LAKE_TILES then
 			lakesKept = lakesKept + 1;
-			for i = WATER_MAX_LAKE_TILES + 1, #b.tiles do
-				local t = b.tiles[i];
-				plotTypes[idx(t.x, t.y)] = landTypeAt(t.x, t.y);
-				tilesRemoved = tilesRemoved + 1;
+			if #b.tiles > WATER_MAX_LAKE_TILES then
+				removeFrom(b, WATER_MAX_LAKE_TILES + 1);
 			end
+		else
+			removeFrom(b, 1);
 		end
 	end
 
@@ -567,7 +628,8 @@ function ReshapeTinyWater(plotTypes, landTypeAt)
 		table.insert(seaSizes, #s.tiles);
 	end
 	print("Water reshape: " .. #seas .. " sea bodies (" .. naturalSeas .. " natural), sizes " .. table.concat(seaSizes, ",")
-		.. "; " .. lakesKept .. " lakes kept at <= " .. WATER_MAX_LAKE_TILES .. " tiles, " .. tilesRemoved .. " water tiles removed; "
+		.. "; " .. lakesKept .. " of " .. #lakeList .. " small bodies kept as lakes (budget " .. lakeBudget .. ", "
+		.. WATER_MIN_LAKE_TILES .. "-" .. WATER_MAX_LAKE_TILES .. " tiles), " .. tilesRemoved .. " water tiles removed; "
 		.. polarBodies .. " big polar bodies left alone");
 end
 
@@ -589,28 +651,6 @@ function AddFeaturesFromContinents()
 	print("Adding Features from Continents");
 
 	featuregen:AddFeaturesFromContinents();
-end
-
-function AddFlatLakes(numPasses)
-	local iW, iH = Map.GetGridSize();
-	local lakePlotRand = GlobalParameters.LAKE_PLOT_RANDOM or 25;
-
-	for pass = 1, numPasses do
-		for i = 0, (iW * iH) - 1, 1 do
-			local plot = Map.GetPlotByIndex(i);
-			if plot ~= nil
-				and not plot:IsWater()
-				and not plot:IsHills()
-				and not plot:IsMountain()
-				and not plot:IsCoastalLand()
-				and not plot:IsRiver()
-				and not AdjacentToNaturalWonder(plot) then
-				if TerrainBuilder.GetRandomNumber(lakePlotRand, "AddFlatLakes") == 0 then
-					TerrainBuilder.SetTerrainType(plot, g_TERRAIN_TYPE_COAST);
-				end
-			end
-		end
-	end
 end
 
 function ConvertIceToSnow()
