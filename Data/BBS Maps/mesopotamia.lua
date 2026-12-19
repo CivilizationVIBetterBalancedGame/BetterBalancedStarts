@@ -209,6 +209,8 @@ function GenerateMap()
 	local args = {
 		resources = resourcesConfig,
 		START_CONFIG = startConfig,
+		-- Bonus resources pile onto the settleable land. 0.87 brings that density toward Ultima.
+		iBonusScale = 0.87,
 	};
 	local resGen =  BBS_ResourceGenerator.Create(args);
    
@@ -232,6 +234,11 @@ function GenerateMap()
 	local GoodyGen = AddGoodiesBBM(g_iW, g_iH);
 	AreaBuilder.Recalculate();
 	TerrainBuilder.AnalyzeChokepoints();	
+
+	-- Later passes add woods back after the feature cap, so trim the finished map.
+	-- 30.5 woods per 100 grass and plains tiles is a small step down from 31.6.
+	-- Ultima Large is about 28.2. Woods that hold a resource are left alone.
+	TrimMesopotamiaWoods(0.305);
 
 	-- Log only, never changes the map: numbers used to compare map scripts.
 	PrintMapCensus("mesopotamia");
@@ -689,6 +696,48 @@ function ReshapeTinyWater(plotTypes, landTypeAt)
 		.. polarBodies .. " big polar bodies left alone");
 end
 
+function TrimMesopotamiaWoods(targetPerSettleable)
+	local iW, iH = Map.GetGridSize();
+	local settleable = 0;
+	local woods = {};
+	for i = 0, iW * iH - 1 do
+		local plot = Map.GetPlotByIndex(i);
+		if plot ~= nil and not plot:IsWater() then
+			local t = plot:GetTerrainType();
+			if t == g_TERRAIN_TYPE_GRASS or t == g_TERRAIN_TYPE_GRASS_HILLS
+				or t == g_TERRAIN_TYPE_PLAINS or t == g_TERRAIN_TYPE_PLAINS_HILLS then
+				settleable = settleable + 1;
+			end
+			local resource = plot:GetResourceType();
+			if plot:GetFeatureType() == g_FEATURE_FOREST and (resource == nil or resource == -1) then
+				table.insert(woods, plot);
+			end
+		end
+	end
+	local forestCount = 0;
+	for i = 0, iW * iH - 1 do
+		local plot = Map.GetPlotByIndex(i);
+		if plot ~= nil and plot:GetFeatureType() == g_FEATURE_FOREST then
+			forestCount = forestCount + 1;
+		end
+	end
+	local target = math.floor(settleable * targetPerSettleable);
+	local removed = 0;
+	for i = #woods, 2, -1 do
+		local j = TerrainBuilder.GetRandomNumber(i, "Mesopotamia woods trim") + 1;
+		woods[i], woods[j] = woods[j], woods[i];
+	end
+	for _, plot in ipairs(woods) do
+		if forestCount <= target then
+			break;
+		end
+		TerrainBuilder.SetFeatureType(plot, g_FEATURE_NONE);
+		forestCount = forestCount - 1;
+		removed = removed + 1;
+	end
+	print("Mesopotamia woods trim: removed " .. removed .. ", woods now " .. forestCount .. ", target " .. target);
+end
+
 function AddFeatures()
 	print("Adding Features");
 
@@ -698,7 +747,9 @@ function AddFeatures()
 		rainfall = 1 + TerrainBuilder.GetRandomNumber(3, "Random Rainfall - Lua");
 	end
 	
-	local args = {rainfall = rainfall}
+	-- Woods are capped as a share of all land. Mesopotamia's land includes a large tundra belt,
+	-- so the default cap puts more woods on the grass and plains than Ultima.
+	local args = {rainfall = rainfall, iForestPercent = 12}
 	featuregen = BBM_FeatureGenerator.Create(args);
 	featuregen:AddFeatures(true, false);  --second parameter is whether or not rivers start inland);
 end
