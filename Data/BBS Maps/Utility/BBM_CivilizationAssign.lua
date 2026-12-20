@@ -648,7 +648,8 @@ function CivilizationAssignSpawn:GetXPlacementCondition(BBM_HexMap, hex)
         or BBM_HexMap.mapScript == MapScripts.MAP_PANGAEA_ULTIMA
         or BBM_HexMap.mapScript == MapScripts.MAP_HIGHLANDS
         or BBM_HexMap.mapScript == MapScripts.MAP_RICH_HIGHLANDS
-        or BBM_HexMap.mapScript == MapScripts.MAP_RICH_RIVERLANDS then
+        or BBM_HexMap.mapScript == MapScripts.MAP_RICH_RIVERLANDS
+        or BBM_HexMap.mapScript == MapScripts.MAP_MESOPOTAMIA then
         if self.TeamerWar then
             local warSizeMax = BBM_HexMap.RTSPangaeaTeamerConfigWarMax
             if self.IsTundraBias then

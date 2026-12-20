@@ -20,6 +20,12 @@
         <Replace Tag="LOC_MAP_RICH_RIVERLANDS_DESCRIPTION" Language="en_US">
             <Text>Highlands with abundant rivers, lakes, and resources. Each map size uses one tier smaller grid for a denser, more contested landscape.</Text>
         </Replace>
+		<Replace Tag="LOC_MAP_MESOPOTAMIA_NAME" Language="en_US">
+            <Text>Mesopotamia</Text>
+        </Replace>
+        <Replace Tag="LOC_MAP_MESOPOTAMIA_DESCRIPTION" Language="en_US">
+            <Text>A map that aims to blend Pangaea Ultima and Rich Riverlands. Woods, jungle, and bonus resources are closer to Pangaea Ultima. It wraps by land like Rich Riverlands, with fewer lakes. Inland seas let naval civilizations spawn.</Text>
+        </Replace>
 		<Replace Tag="LOC_MAP_RICH_HIGHLANDS_NAME" Language="en_US">
             <Text>Rich Highlands</Text>
         </Replace>

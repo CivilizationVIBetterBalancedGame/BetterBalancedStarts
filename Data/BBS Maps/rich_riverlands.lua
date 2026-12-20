@@ -209,6 +209,9 @@ function GenerateMap()
 	local GoodyGen = AddGoodiesBBM(g_iW, g_iH);
 	AreaBuilder.Recalculate();
 	TerrainBuilder.AnalyzeChokepoints();	
+
+	-- Log only, never changes the map: numbers used to compare map scripts.
+	PrintMapCensus("rich_riverlands");
 end
 
 -------------------------------------------------------------------------------

@@ -200,6 +200,9 @@ function GenerateMap()
 	-- write map stats to the log
     local mapStats = PrintMapStatistics();
 
+	-- Log only, never changes the map: numbers used to compare map scripts.
+	PrintMapCensus("pangaea_ultima");
+
 	-- when luxury floor is active, also log density so we can verify the boost worked
 	if MapConfiguration.GetValue("BBMLuxExp1") == true then
 		PrintLuxuryDensityStats();

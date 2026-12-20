@@ -52,6 +52,7 @@ function BBS_ResourceGenerator.Create(args)
 		iWaterBonus = args.iWaterBonus or 1.25;
 		iLuxuriesPerRegion = args.LuxuriesPerRegion or 4;
 		resources = args.resources;
+		iBonusScale = args.iBonusScale or 1;
 		uiStartConfig = args.START_CONFIG or 2,
 
 		iResourcesInDB      = 0;
@@ -946,6 +947,8 @@ function BBS_ResourceGenerator:__GetOtherResources()
 
 	-- Compute how many of each resource to place
 	self.iOccurencesPerFrequency = (self.iTargetPercentage / 100 ) * self.iTotalValidPlots * (100 - self.iStrategicPercentage - self.iLuxuryPercentage) / 100 / self.iFrequencyTotal;
+	-- Optional map-level scale. Default 1 leaves every existing map unchanged.
+	self.iOccurencesPerFrequency = self.iOccurencesPerFrequency * (self.iBonusScale or 1);
 
 	--print ("Occurrences per frequency: " .. tostring(self.iOccurencesPerFrequency));
 
